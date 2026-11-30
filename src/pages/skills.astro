@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Skills from '../components/Skills.astro';
+
+/** BASE_URL оканчивается на «/»: хлебные крошки и CTA собираются без двойных слэшей. */
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
@@ -10,7 +13,7 @@ import Skills from '../components/Skills.astro';
 	<div class="border-b border-line bg-white">
 		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
 			<nav aria-label="Хлебные крошки" class="text-xs text-ink-muted">
-				<a href="/" class="transition-colors hover:text-brand-700">Главная</a>
+				<a href={base} class="transition-colors hover:text-brand-700">Главная</a>
 				<span class="mx-2" aria-hidden="true">/</span>
 				<span class="text-ink">Навыки</span>
 			</nav>
@@ -39,7 +42,7 @@ import Skills from '../components/Skills.astro';
 				</p>
 			</div>
 			<a
-				href="/#projects"
+				href={`${base}#projects`}
 				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
 			>
 				Смотреть кейс

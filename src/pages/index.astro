@@ -8,6 +8,9 @@ import { projectCases } from '../data/files';
 const featuredCase = projectCases.find(
 	(projectCase) => projectCase.slug === 'ab-test-push-vs-banner',
 );
+
+/** Все внутренние ссылки идут через BASE_URL — сайт живёт в подкаталоге /data-portfolio/. */
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
@@ -60,7 +63,7 @@ const featuredCase = projectCases.find(
 								</ul>
 								<div class="mt-7">
 									<a
-										href="/projects/"
+										href={`${base}projects/`}
 										class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:w-auto"
 									>
 										Подробнее
@@ -87,7 +90,7 @@ const featuredCase = projectCases.find(
 					</p>
 				</div>
 				<a
-					href="/skills/"
+					href={`${base}skills/`}
 					class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
 				>
 					Перейти к навыкам

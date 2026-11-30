@@ -1,4 +1,6 @@
 ---
+const base = import.meta.env.BASE_URL;
+
 const stats = [
 	{ value: '4+', label: 'года в продуктовой аналитике' },
 	{ value: '23', label: 'закрытых проекта' },
@@ -46,7 +48,7 @@ const profile = [
 					<span aria-hidden="true">→</span>
 				</a>
 				<a
-					href="/skills/"
+					href={`${base}skills/`}
 					class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
 				>
 					Навыки и стек

@@ -55,6 +55,23 @@
 | `npm run build` | production-сборка в `./dist/` |
 | `npm run preview` | локальный просмотр сборки |
 
+## Публикация
+
+Сайт: **https://eduard-sh.github.io/data-portfolio/** (GitHub Pages, project site — живёт в подкаталоге
+`/data-portfolio/`).
+
+- `astro.config.mjs`: `site: 'https://eduard-sh.github.io'` и `base: '/data-portfolio/'`; все внутренние
+  ссылки (навигация, хлебные крошки, CTA, `/files/...`, canonical) строятся от
+  `import.meta.env.BASE_URL` — он оканчивается на `/`, поэтому в разметке нет ни голых `/projects/`,
+  ни двойных слэшей. Внешние ссылки (DataLens, mailto, Telegram) не трогаем.
+- деплой — `.github/workflows/deploy.yml`: GitHub Actions по официальному экшену
+  `withastro/action@v3` собирает проект и `actions/deploy-pages@v4` публикует `dist/` при каждом
+  `push` в `main`; есть и ручной запуск через `workflow_dispatch` (вкладка Actions → Run workflow).
+- в репозитории: **Settings → Pages → Source: GitHub Actions** (если не выбрано автоматически).
+
+Проверить сборку под GitHub Pages локально: `npm run build`, затем `npm run preview` и открыть
+`http://localhost:4321/data-portfolio/` — ссылки должны начинаться с `/data-portfolio/`.
+
 ## Как работать с git
 
 Репозиторий инициализирован локально, ветка `main`, remote пока нет.

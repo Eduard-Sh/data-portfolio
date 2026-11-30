@@ -12,14 +12,27 @@ const {
 	title,
 	description = 'Портфолио аналитика данных: реальные кейсы, стек и навыки — SQL, Python, dbt, Power BI.',
 } = Astro.props;
+
+/** BASE_URL оканчивается на «/», поэтому склейка не даёт двойных слэшей. */
+const base = import.meta.env.BASE_URL;
+const faviconSvg = `${base}favicon.svg`;
+const faviconIco = `${base}favicon.ico`;
+
+/**
+ * Канонический адрес страницы: `site` + текущий путь (base в `Astro.url.pathname` уже включён).
+ * `Astro.site` не задан только в тестах — тогда откатываемся на origin текущего запроса.
+ */
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
 <html lang="ru">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={faviconSvg} />
+		<link rel="icon" href={faviconIco} sizes="any" />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="alternate" hreflang="ru" href={canonicalURL} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
