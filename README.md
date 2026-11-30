@@ -27,18 +27,16 @@
     ├── components/
     │   ├── Header.astro      # липкая навигация
     │   ├── Hero.astro        # первый экран + мини-профиль
-    │   ├── ProjectCard.astro # legacy: карточка-шаблон, больше не используется
     │   ├── DashboardEmbed.astro # iframe публичного дашборда DataLens
     │   ├── CaseCard.astro     # карточка кейса: метрики, вывод, артефакты (props)
     │   ├── Skills.astro      # секция навыков
     │   └── Footer.astro      # подвал
     ├── data/
-    │   ├── projects.ts       # массив из трёх проектов
     │   └── files.ts          # кейсы и артефакты для /projects/
     ├── layouts/
     │   └── BaseLayout.astro  # html-оболочка, meta, global.css
     ├── pages/
-    │   ├── index.astro       # Hero + карточки из массива + дашборд
+    │   ├── index.astro       # Hero + featured-кейс + дашборд
     │   ├── projects.astro    # страница кейса и его артефактов
     │   └── skills.astro      # страница навыков
     └── styles/
@@ -56,6 +54,16 @@
 | `npm run dev` | dev-сервер на `http://localhost:4321` |
 | `npm run build` | production-сборка в `./dist/` |
 | `npm run preview` | локальный просмотр сборки |
+
+## Как работать с git
+
+Репозиторий инициализирован локально, ветка `main`, remote пока нет.
+
+- после каждой смысловой правки — `git add -A && git commit -m "краткое описание"`;
+- проверить состояние — `git status --short --branch`: в чистом дереве выводится только `## main`.
+
+> Репозиторий пока локальный; для публикации на GitHub потребуется создать remote и сделать push
+> (`git remote add origin git@github.com:Eduard-Sh/data-portfolio.git`, затем `git push -u origin main`).
 
 ## Как добавить кейс
 
@@ -80,9 +88,6 @@
 На главной показывается одна карточка — кейс со `slug: 'ab-test-push-vs-banner'`
 (`featuredCase` в `src/pages/index.astro`); чтобы вывести другой кейс, поменяйте slug там.
 Там же под карточкой идёт серая строка «Следующие кейсы в работе».
-
-> `src/data/projects.ts` и `src/components/ProjectCard.astro` — шаблонные заготовки, которые больше
-> нигде не используются: контент главной и `/projects/` берётся только из `projectCases`.
 
 ## Кейсы и артефакты (`/projects/`)
 
