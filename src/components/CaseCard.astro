@@ -9,7 +9,7 @@ const { title, subtitle, badge, summary, metrics, metricsAccent, conclusion, tag
 /** BASE_URL оканчивается на «/» — артефакты живут в `public/files/`, поэтому путь идёт через base. */
 const base = import.meta.env.BASE_URL;
 
-/** Имена файлов содержат пробелы, скобки и кириллицу — кодируем каждую часть пути отдельно. */
+/** Кодируем каждую часть пути отдельно: имя артефакта может содержать пробелы или не-ASCII символы. */
 const encodePath = (path: string) =>
 	path
 		.split('/')

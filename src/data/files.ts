@@ -43,10 +43,30 @@ export const projectCases: ProjectCase[] = [
 			'Пуш-уведомления дают прирост в среднем, но эффект неоднороден по городам — масштабировать без сегментации рискованно.',
 		tags: ['A/B-test', 'pandas', 'statistics', 'DataLens', 'Excel'],
 		artifacts: [
-			{ label: 'Скачать ноутбук', kind: 'download', href: 'Дипломная работа (1).ipynb', note: 'IPYNB · 296 КБ' },
-			{ label: 'Посмотреть отчёт', kind: 'view', href: 'Дипломная работа (1).html', note: 'HTML · 674 КБ' },
-			{ label: 'Открыть калькулятор', kind: 'download', href: 'SkyLenta_Calculator.xlsx', note: 'XLSX · 277 КБ' },
-			{ label: 'Сводный отчёт', kind: 'download', href: 'AB_test_report (2).xlsx', note: 'XLSX · 11,3 КБ' },
+			{
+				label: 'Скачать ноутбук',
+				kind: 'download',
+				href: 'thesis-customer-segmentation.ipynb',
+				note: 'IPYNB · 296 КБ',
+			},
+			{
+				label: 'Посмотреть отчёт',
+				kind: 'view',
+				href: 'thesis-customer-segmentation.html',
+				note: 'HTML · 674 КБ',
+			},
+			{
+				label: 'Открыть калькулятор',
+				kind: 'download',
+				href: 'skylenta-roi-calculator.xlsx',
+				note: 'XLSX · 277 КБ',
+			},
+			{
+				label: 'Сводный отчёт',
+				kind: 'download',
+				href: 'ab-test-push-vs-banner-report.xlsx',
+				note: 'XLSX · 11,3 КБ',
+			},
 		],
 	},
 ];
