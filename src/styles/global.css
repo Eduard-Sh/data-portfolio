@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+ * Тема портфолио — Tailwind CSS v4, CSS-first.
+ * Файл tailwind.config.js намеренно не используется: все токены
+ * объявлены здесь и на лету превращаются в утилиты
+ * (bg-brand-600, text-ink-muted, rounded-card, shadow-card, ...).
+ * ------------------------------------------------------------------ */
+@theme {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Акцент бренда */
+	--color-brand-50: #eef2ff;
+	--color-brand-100: #e0e7ff;
+	--color-brand-200: #c7d2fe;
+	--color-brand-300: #a5b4fc;
+	--color-brand-400: #818cf8;
+	--color-brand-500: #6366f1;
+	--color-brand-600: #4f46e5;
+	--color-brand-700: #4338ca;
+	--color-brand-800: #3730a3;
+	--color-brand-900: #312e81;
+
+	/* Светлая поверхность и текст */
+	--color-surface: #ffffff;
+	--color-surface-muted: #f8fafc;
+	--color-ink: #0f172a;
+	--color-ink-muted: #475569;
+	--color-line: #e2e8f0;
+
+	/* Геометрия и тени карточек */
+	--radius-card: 1rem;
+	--shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.06);
+	--shadow-card-hover: 0 12px 28px -8px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-surface-muted font-sans text-ink antialiased;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-brand-600;
+	}
+}

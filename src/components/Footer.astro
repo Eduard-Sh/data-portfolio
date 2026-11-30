@@ -1,0 +1,76 @@
+---
+const year = new Date().getFullYear();
+
+const navigation = [
+	{ href: '/', label: 'Главная' },
+	{ href: '/projects/', label: 'Проекты' },
+	{ href: '/skills/', label: 'Навыки' },
+	{ href: '/#dashboard', label: 'Дашборд' },
+];
+
+const contacts = [
+	{ href: 'mailto:ptg2@mail.ru', label: 'ptg2@mail.ru' },
+	{ href: 'https://t.me/Eduard_Rashidovich', label: 'Telegram' },
+	{
+		href: 'https://max.ru/u/f9LHodD0cOIe8mwZKASjUKIr6bix6ivEQa4VcxMX_l-HLQWbPp5mc5MiNx0',
+		label: 'Max',
+	},
+];
+---
+
+<footer class="border-t border-line bg-white">
+	<div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+		<div>
+			<p class="text-base font-semibold tracking-tight text-ink">
+				Эдуард Шарипов<span class="text-brand-600">.</span>
+			</p>
+			<p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
+				Аналитик данных: продуктовые метрики, дашборды и эксперименты. Открыт к проектам и
+				постоянной роли.
+			</p>
+		</div>
+
+		<nav aria-label="Навигация в подвале">
+			<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Разделы</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				{
+					navigation.map(({ href, label }) => (
+						<li>
+							<a href={href} class="text-ink-muted transition-colors hover:text-brand-700">
+								{label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div>
+			<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Контакты</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				{
+					contacts.map(({ href, label }) => (
+						<li>
+							<a
+								href={href}
+								class="text-ink-muted transition-colors hover:text-brand-700"
+								rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+							>
+								{label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	<div class="border-t border-line">
+		<div
+			class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+		>
+			<p>© {year} Эдуард Шарипов</p>
+			<p>Собрано на Astro и Tailwind CSS.</p>
+		</div>
+	</div>
+</footer>

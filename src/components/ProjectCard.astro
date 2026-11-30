@@ -1,0 +1,44 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props extends Project {}
+
+const { title, summary, period, metric, metricLabel, tags, href } = Astro.props;
+---
+
+<article
+	class="flex h-full flex-col rounded-card border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card-hover"
+>
+	<p class="text-xs font-medium uppercase tracking-wider text-ink-muted">{period}</p>
+
+	<h3 class="mt-2 text-lg font-semibold tracking-tight text-ink">{title}</h3>
+
+	<p class="mt-2 grow text-sm leading-relaxed text-ink-muted">{summary}</p>
+
+	<div class="mt-5 rounded-xl bg-surface-muted px-4 py-3">
+		<p class="text-xl font-bold tracking-tight text-brand-700">{metric}</p>
+		<p class="text-xs text-ink-muted">{metricLabel}</p>
+	</div>
+
+	<ul class="mt-5 flex flex-wrap gap-2">
+		{
+			tags.map((tag) => (
+				<li class="rounded-full border border-line bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted">
+					{tag}
+				</li>
+			))
+		}
+	</ul>
+
+	{
+		href && (
+			<a
+				href={href}
+				class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
+			>
+				Разбор кейса
+				<span aria-hidden="true">→</span>
+			</a>
+		)
+	}
+</article>

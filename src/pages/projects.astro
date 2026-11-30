@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { projectCases } from '../data/files';
+---
+
+<BaseLayout
+	title="Проекты — Эдуард Шарипов, аналитик данных"
+	description="Кейс A/B-теста Push vs Баннер: ноутбук с расчётами, HTML-отчёт для чтения в браузере, калькулятор метрик SkyLenta и сводный отчёт по экспериментам."
+>
+	<div class="border-b border-line bg-white">
+		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+			<nav aria-label="Хлебные крошки" class="text-xs text-ink-muted">
+				<a href="/" class="transition-colors hover:text-brand-700">Главная</a>
+				<span class="mx-2" aria-hidden="true">/</span>
+				<span class="text-ink">Проекты</span>
+			</nav>
+
+			<h1 class="mt-4 text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+				Проекты и файлы
+			</h1>
+			<p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+				Один кейс — все артефакты в одном месте: ноутбук с расчётами, HTML-отчёт для чтения в
+				браузере, калькулятор метрик и сводный отчёт. Файлы отдаются статикой из
+				<code class="font-mono text-xs">public/files</code> — скачивание без регистрации.
+			</p>
+		</div>
+	</div>
+
+	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+		<div class="mx-auto max-w-4xl">
+			{projectCases.map((projectCase) => <CaseCard {...projectCase} />)}
+		</div>
+
+		<div
+			class="mt-12 flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
+		>
+			<div>
+				<h2 class="text-base font-semibold tracking-tight text-ink">Нужны кейсы с метриками?</h2>
+				<p class="mt-1 text-sm text-ink-muted">
+					Живой дашборд A/B-теста и кейс с измеримым результатом — на главной странице.
+				</p>
+			</div>
+			<a
+				href="/#projects"
+				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+			>
+				Смотреть кейсы
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+	</div>
+</BaseLayout>

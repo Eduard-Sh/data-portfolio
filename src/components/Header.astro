@@ -1,0 +1,43 @@
+---
+const links = [
+	{ href: '/', label: 'Главная' },
+	{ href: '/projects/', label: 'Проекты' },
+	{ href: '/skills/', label: 'Навыки' },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-white/85 backdrop-blur">
+	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+		<a href="/" class="text-base font-semibold tracking-tight text-ink">
+			Эдуард Шарипов<span class="text-brand-600">.</span>
+		</a>
+
+		<nav aria-label="Основная навигация">
+			<ul class="flex items-center gap-1 text-sm font-medium sm:gap-2">
+				{
+					links.map(({ href, label }) => {
+						const isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
+						return (
+							<li>
+								<a
+									href={href}
+									aria-current={isActive ? 'page' : undefined}
+									class:list={[
+										'rounded-lg px-3 py-2 transition-colors',
+										isActive
+											? 'bg-brand-50 text-brand-700'
+											: 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+									]}
+								>
+									{label}
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+	</div>
+</header>

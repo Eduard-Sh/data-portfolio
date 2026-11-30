@@ -1,0 +1,142 @@
+---
+import type { ProjectCase } from '../data/files';
+
+interface Props extends ProjectCase {}
+
+const { title, subtitle, badge, summary, metrics, metricsAccent, conclusion, tags, artifacts } =
+	Astro.props;
+
+/** Имена файлов содержат пробелы, скобки и кириллицу — кодируем каждую часть пути отдельно. */
+const encodePath = (path: string) =>
+	path
+		.split('/')
+		.map((segment) => encodeURIComponent(segment))
+		.join('/');
+
+/** Primary-кнопка одна: первый артефакт-скачивание (ноутбук), остальные — secondary. */
+const primaryIndex = artifacts.findIndex((artifact) => artifact.kind === 'download');
+
+const buttons = artifacts.map((artifact, index) => ({
+	...artifact,
+	href: artifact.kind === 'link' ? artifact.href : `/files/${encodePath(artifact.href)}`,
+	/** Человекочитаемая цель для aria-label: имя файла как есть, без процент-кодирования. */
+	ariaTarget: artifact.href,
+	primary: index === primaryIndex,
+}));
+
+/**
+ * Акцент в строке метрик: подсвечиваем только найденный фрагмент, остальное оставляем текстом.
+ * `set:html` не используем, поэтому в данных не может оказаться случайная разметка.
+ */
+const splitMetrics = (value: string, accent?: string) => {
+	const index = accent ? value.indexOf(accent) : -1;
+	if (!accent || index < 0) {
+		return { before: value, accent: undefined, after: '' };
+	}
+	return {
+		before: value.slice(0, index),
+		accent,
+		after: value.slice(index + accent.length),
+	};
+};
+
+const metricsParts = splitMetrics(metrics, metricsAccent);
+
+const baseButton =
+	'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors sm:w-auto';
+const primaryButton = `${baseButton} bg-brand-600 text-white hover:bg-brand-700`;
+const secondaryButton = `${baseButton} border border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`;
+---
+
+<article
+	class="rounded-card border border-line bg-white p-6 shadow-card transition duration-200 hover:border-brand-200 hover:shadow-card-hover sm:p-8"
+>
+	<span
+		class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700"
+	>
+		<svg
+			class="size-3.5 shrink-0"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path d="M4 20V10" />
+			<path d="M10 20V4" />
+			<path d="M16 20v-6" />
+			<path d="M22 20H2" />
+		</svg>
+		{badge}
+	</span>
+
+	<h2 class="mt-4 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
+
+	<p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{subtitle}</p>
+
+	<p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">{summary}</p>
+
+	<div class="mt-6 rounded-xl bg-surface-muted px-4 py-3">
+		<p class="text-base font-bold tracking-tight text-ink">
+			{metricsParts.before}{
+				metricsParts.accent && (
+					<span
+						class="whitespace-nowrap rounded-md bg-white px-1.5 py-0.5 text-brand-700 ring-1 ring-brand-200"
+					>
+						{metricsParts.accent}
+					</span>
+				)
+			}{metricsParts.after}
+		</p>
+	</div>
+
+	<p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink">
+		<span class="font-semibold">Вывод: </span>{conclusion}
+	</p>
+
+	<ul class="mt-5 flex flex-wrap gap-2" aria-label="Инструменты">
+		{
+			tags.map((tag) => (
+				<li class="rounded-full border border-line bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted">
+					{tag}
+				</li>
+			))
+		}
+	</ul>
+
+	<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+		{
+			buttons.map(({ label, href, note, kind, primary, ariaTarget }) => (
+				<div class="flex flex-col gap-1">
+					{kind === 'download' ? (
+						<a
+							href={href}
+							download
+							aria-label={note ? `${label}: ${ariaTarget}, ${note}` : `${label}: ${ariaTarget}`}
+							class={primary ? primaryButton : secondaryButton}
+						>
+							{label}
+							<span aria-hidden="true">↓</span>
+						</a>
+					) : (
+						<a
+							href={href}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={note ? `${label}: ${ariaTarget}, ${note}` : `${label}: ${ariaTarget}`}
+							class={primary ? primaryButton : secondaryButton}
+						>
+							{label}
+							<span aria-hidden="true">↗</span>
+						</a>
+					)}
+					{note && (
+						<span class="text-center text-xs text-ink-muted sm:text-left">{note}</span>
+					)}
+				</div>
+			))
+		}
+	</div>
+</article>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Skills from '../components/Skills.astro';
+---
+
+<BaseLayout
+	title="Навыки — Эдуард Шарипов, аналитик данных"
+	description="Стек аналитика данных: SQL, Python, dbt, Power BI, продуктовая аналитика и A/B-тесты."
+>
+	<div class="border-b border-line bg-white">
+		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+			<nav aria-label="Хлебные крошки" class="text-xs text-ink-muted">
+				<a href="/" class="transition-colors hover:text-brand-700">Главная</a>
+				<span class="mx-2" aria-hidden="true">/</span>
+				<span class="text-ink">Навыки</span>
+			</nav>
+
+			<h1 class="mt-4 text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+				Навыки и инструменты
+			</h1>
+			<p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+				Работаю на стыке аналитики и инженерии: пишу SQL, собираю витрины в dbt, строю
+				дашборды и проверяю гипотезы статистикой. Ниже — карта компетенций без округления в
+				свою пользу.
+			</p>
+		</div>
+	</div>
+
+	<Skills />
+
+	<div class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+		<div
+			class="flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
+		>
+			<div>
+				<h2 class="text-base font-semibold tracking-tight text-ink">Нужны примеры работ?</h2>
+				<p class="mt-1 text-sm text-ink-muted">
+					Кейс с измеримым результатом и стек — на главной странице.
+				</p>
+			</div>
+			<a
+				href="/#projects"
+				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+			>
+				Смотреть кейс
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+	</div>
+</BaseLayout>

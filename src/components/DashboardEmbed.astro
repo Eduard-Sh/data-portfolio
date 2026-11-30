@@ -1,0 +1,57 @@
+---
+/**
+ * Публичный дашборд DataLens, встроенный через iframe.
+ *
+ * Параметры запроса, которые добавляются к `src` автоматически:
+ *  - `_no_controls=1` — скрыть панель управления (фильтры, кнопки);
+ *  - `_no_header=1`   — скрыть шапку дашборда.
+ *
+ * `_share_link=public` должен быть в самой share-ссылке: без него DataLens
+ * запросит авторизацию и в iframe будет пусто.
+ */
+interface Props {
+	/** Публичная share-ссылка DataLens (вместе с `?_share_link=public`). */
+	src?: string;
+	/** Заголовок iframe для скринридеров — должен описывать содержимое дашборда. */
+	title?: string;
+	/** Пояснение под дашбордом. */
+	caption?: string;
+}
+
+const {
+	src = 'https://datalens.yandex/ltsqtppfqprc4?_share_link=public',
+	title = 'Дашборд DataLens: A/B-тест Push vs Баннер',
+	caption = 'Публичная share-ссылка: авторизация в DataLens не нужна, дашборд открывается у любого посетителя.',
+} = Astro.props;
+
+const embedSrc = `${src}${src.includes('?') ? '&' : '?'}_no_controls=1&_no_header=1`;
+---
+
+<figure class="rounded-card border border-line bg-white p-2 shadow-card sm:p-3">
+	<div
+		class="relative h-[480px] w-full overflow-hidden rounded-xl bg-surface-muted sm:h-auto sm:aspect-video"
+	>
+		<iframe
+			src={embedSrc}
+			title={title}
+			class="absolute inset-0 size-full border-0"
+			loading="lazy"
+			referrerpolicy="strict-origin-when-cross-origin"
+			allowfullscreen></iframe>
+	</div>
+
+	<figcaption
+		class="mt-3 flex flex-col gap-2 px-1 pb-1 text-xs leading-relaxed text-ink-muted sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-2"
+	>
+		<p class="max-w-2xl">{caption}</p>
+		<a
+			href={src}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-brand-700 transition-colors hover:text-brand-800"
+		>
+			Открыть в DataLens
+			<span aria-hidden="true">↗</span>
+		</a>
+	</figcaption>
+</figure>
