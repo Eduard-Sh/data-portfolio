@@ -24,9 +24,11 @@
 ├── tsconfig.json
 ├── public/                   # favicon.svg, favicon.ico
 └── src/
+    ├── assets/
+    │   └── edward-sharipov.png # фото для карточки «Профиль» (оптимизируется astro:assets)
     ├── components/
     │   ├── Header.astro      # липкая навигация
-    │   ├── Hero.astro        # первый экран + мини-профиль
+    │   ├── Hero.astro        # первый экран, карточка «Профиль» с фото
     │   ├── DashboardEmbed.astro # iframe публичного дашборда DataLens
     │   ├── CaseCard.astro     # карточка кейса: метрики, вывод, артефакты (props)
     │   ├── Skills.astro      # секция навыков
