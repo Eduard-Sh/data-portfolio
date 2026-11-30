@@ -67,7 +67,11 @@
 - деплой — `.github/workflows/deploy.yml`: GitHub Actions по официальному экшену
   `withastro/action@v3` собирает проект и `actions/deploy-pages@v4` публикует `dist/` при каждом
   `push` в `main`; есть и ручной запуск через `workflow_dispatch` (вкладка Actions → Run workflow).
+  У экшена явно указан `node-version: 24`: Astro 7 требует Node `>= 22.23.4` (`engines` в
+  `package.json`), а дефолтный Node 20 в `withastro/action@v3` роняет сборку.
 - в репозитории: **Settings → Pages → Source: GitHub Actions** (если не выбрано автоматически).
+  Пока Pages не включён, job `deploy` падает на `actions/deploy-pages@v4` — после включения
+  достаточно перезапустить упавший workflow (Actions → Run → Re-run all jobs), новый коммит не нужен.
 
 Проверить сборку под GitHub Pages локально: `npm run build`, затем `npm run preview` и открыть
 `http://localhost:4321/data-portfolio/` — ссылки должны начинаться с `/data-portfolio/`.
