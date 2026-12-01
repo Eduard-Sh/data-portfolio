@@ -22,7 +22,9 @@
 ├── astro.config.mjs          # vite.plugins: [tailwindcss()]
 ├── package.json
 ├── tsconfig.json
-├── public/                   # favicon.svg, favicon.ico
+├── public/                   # favicon.svg, favicon.ico + files/ (артефакты кейса)
+├── scripts/
+│   └── fix-nb-alt.py         # post-processing alt-текстов в HTML-версии ноутбука
 └── src/
     ├── assets/
     │   └── edward-sharipov.png # фото для карточки «Профиль» (оптимизируется astro:assets)
@@ -185,25 +187,40 @@
 
 Ноутбук дополнительно отрендерен в статичный HTML — его можно открыть в браузере без Jupyter и без
 установки Python: `public/files/skylenta-ab-test-push-vs-banner.html` (≈711 КБ, графики встроены как
-`data:image/png`, оба `<img>` с `alt`). Рендер подключён артефактом с `kind: 'view'` — кнопка
-«Посмотреть методологию и код» открывает файл в новой вкладке (`target="_blank"`, без `download`).
-Сам `.ipynb` (316 КБ) лежит рядом и скачивается кнопкой «Скачать ноутбук».
+`data:image/png`). Рендер подключён артефактом с `kind: 'view'` — кнопка «Посмотреть методологию и
+код» открывает файл в новой вкладке (`target="_blank"`, без `download`). Сам `.ipynb` (316 КБ) лежит
+рядом и скачивается кнопкой «Скачать ноутбук».
 
 Перегенерировать после правок ноутбука:
 
 ```powershell
 python -m nbconvert --to html `
+  --HTMLExporter.language_code=ru `
   --output-dir "public/files" `
   "public/files/skylenta-ab-test-push-vs-banner.ipynb" `
   --output "skylenta-ab-test-push-vs-banner.html"
 ```
 
+- `--HTMLExporter.language_code=ru` обязателен: по умолчанию nbconvert ставит `<html lang="en">`,
+  а контент русскоязычный (влияет на переносы, озвучку скринридером и подсказки перевода в браузере).
 - `nbconvert` нужен только на машине разработчика и не входит в зависимости сайта:
   `python -m pip install --user nbconvert`.
 - Если `jupyter` не находится в PATH, вызывайте конвертер через `python -m nbconvert` — так работает
   и с user-установкой (`%APPDATA%\Python\Python3XX\site-packages`).
 - Путь к артефактам кодируется в `Artifacts.astro` автоматически, поэтому править `href` нужно только
   при переименовании файла.
+- nbconvert ставит картинкам заглушку `alt="No description has been provided for this image"`
+  и печатает предупреждение «Alternative text is missing». Поэтому после конвертации alt-тексты
+  проставляются скриптом `scripts/fix-nb-alt.py` (заглушки заменяются по порядку графиков):
+
+  ```powershell
+  python scripts/fix-nb-alt.py public/files/skylenta-ab-test-push-vs-banner.html
+  ```
+
+  Скрипт печатает, сколько заглушек было и осталось; ненулевой код возврата означает, что графиков
+  больше, чем текстов в `ALT_TEXTS`, и список нужно дополнить.
+
+  Проверка: `Select-String -LiteralPath 'public/files/skylenta-ab-test-push-vs-banner.html' -Pattern 'No description'` не должен ничего находить.
 - GitHub Pages (Fastly) кэширует статику: если файл заменён под **тем же** именем, посетитель может
   получить старую версию. Поэтому обновлённые артефакты переименовываются
   (`skylenta-ab-test-push-vs-banner.*`) — новый путь обходит кэш без `?v=2`.

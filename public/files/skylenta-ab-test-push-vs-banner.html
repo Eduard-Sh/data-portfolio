@@ -11438,7 +11438,7 @@ U-статистика: 2489114.50, p-value: 0.0893
 
 <span class="n">wb</span> <span class="o">=</span> <span class="n">openpyxl</span><span class="o">.</span><span class="n">load_workbook</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
 
-<span class="c1"># Титульный лист для портфолио</span>
+<span class="c1"># Титульный лист отчёта</span>
 <span class="n">ws_info</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">create_sheet</span><span class="p">(</span><span class="s1">'О проекте'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">ws_info</span><span class="o">.</span><span class="n">sheet_view</span><span class="o">.</span><span class="n">showGridLines</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="n">ws_info</span><span class="o">.</span><span class="n">sheet_properties</span><span class="o">.</span><span class="n">tabColor</span> <span class="o">=</span> <span class="s1">'1F4E79'</span>
@@ -11450,7 +11450,6 @@ U-статистика: 2489114.50, p-value: 0.0893
     <span class="p">(</span><span class="s1">'subtitle'</span><span class="p">,</span> <span class="s1">'Анализ A/B-теста, сегментация торговых точек и оценка финансового эффекта'</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">'blank'</span><span class="p">,</span> <span class="s1">''</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'Автор: Eduard Sharipov'</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'Роль: аналитик данных'</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'Год: 2026'</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'Период данных: июнь–август 2022'</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'Данные: синтетические, 45 841 клиент и 53 торговые точки после очистки'</span><span class="p">),</span>
