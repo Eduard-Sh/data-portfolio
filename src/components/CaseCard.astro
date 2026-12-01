@@ -1,31 +1,15 @@
 ---
 import type { ProjectCase } from '../data/files';
 
+/**
+ * Карточка кейса: заголовок, метрики, вывод и стек.
+ * Кнопки-артефакты живут в отдельном `Artifacts.astro` — на `/projects/` они идут
+ * после секции методологии, поэтому карточка их не рендерит.
+ */
 interface Props extends ProjectCase {}
 
-const { title, subtitle, badge, summary, metrics, metricsAccent, conclusion, tags, artifacts } =
+const { title, subtitle, badge, summary, metrics, metricsAccent, conclusion, tags } =
 	Astro.props;
-
-/** BASE_URL оканчивается на «/» — артефакты живут в `public/files/`, поэтому путь идёт через base. */
-const base = import.meta.env.BASE_URL;
-
-/** Кодируем каждую часть пути отдельно: имя артефакта может содержать пробелы или не-ASCII символы. */
-const encodePath = (path: string) =>
-	path
-		.split('/')
-		.map((segment) => encodeURIComponent(segment))
-		.join('/');
-
-/** Primary-кнопка одна: первый артефакт-скачивание (ноутбук), остальные — secondary. */
-const primaryIndex = artifacts.findIndex((artifact) => artifact.kind === 'download');
-
-const buttons = artifacts.map((artifact, index) => ({
-	...artifact,
-	href: artifact.kind === 'link' ? artifact.href : `${base}files/${encodePath(artifact.href)}`,
-	/** Человекочитаемая цель для aria-label: имя файла как есть, без процент-кодирования. */
-	ariaTarget: artifact.href,
-	primary: index === primaryIndex,
-}));
 
 /**
  * Акцент в строке метрик: подсвечиваем только найденный фрагмент, остальное оставляем текстом.
@@ -44,11 +28,6 @@ const splitMetrics = (value: string, accent?: string) => {
 };
 
 const metricsParts = splitMetrics(metrics, metricsAccent);
-
-const baseButton =
-	'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors sm:w-auto';
-const primaryButton = `${baseButton} bg-brand-600 text-white hover:bg-brand-700`;
-const secondaryButton = `${baseButton} border border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`;
 ---
 
 <article
@@ -108,38 +87,4 @@ const secondaryButton = `${baseButton} border border-line bg-white text-ink hove
 			))
 		}
 	</ul>
-
-	<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
-		{
-			buttons.map(({ label, href, note, kind, primary, ariaTarget }) => (
-				<div class="flex flex-col gap-1">
-					{kind === 'download' ? (
-						<a
-							href={href}
-							download
-							aria-label={note ? `${label}: ${ariaTarget}, ${note}` : `${label}: ${ariaTarget}`}
-							class={primary ? primaryButton : secondaryButton}
-						>
-							{label}
-							<span aria-hidden="true">↓</span>
-						</a>
-					) : (
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={note ? `${label}: ${ariaTarget}, ${note}` : `${label}: ${ariaTarget}`}
-							class={primary ? primaryButton : secondaryButton}
-						>
-							{label}
-							<span aria-hidden="true">↗</span>
-						</a>
-					)}
-					{note && (
-						<span class="text-center text-xs text-ink-muted sm:text-left">{note}</span>
-					)}
-				</div>
-			))
-		}
-	</div>
 </article>

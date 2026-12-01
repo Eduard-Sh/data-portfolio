@@ -105,18 +105,37 @@ const base = import.meta.env.BASE_URL;
 			<header class="max-w-2xl">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Дашборд</p>
 				<h2 class="mt-3 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-					A/B-тест Push vs Баннер — живой дашборд
+					Дашборд результатов A/B-теста: Push vs Баннер
 				</h2>
 				<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-					Не скриншот и не PDF: сам дашборд встроен в страницу через публичную share-ссылку
-					DataLens. Панель фильтров и шапка сервиса скрыты параметрами
-					<code class="font-mono text-xs">_no_controls=1</code> и
-					<code class="font-mono text-xs">_no_header=1</code>.
+					Ключевой результат — не средний прирост, а гетерогенность эффекта: статистически
+					значимый рост подтверждён только в 17 из 53 торговых точек (32%). Масштабирование
+					формулируется на уровне сегментов, а не сети в целом.
+				</p>
+				<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+					Дашборд построен в DataLens и встроен на страницу через публичную share-ссылку:
+					фильтры работают, скроллится все панели, авторизация не требуется.
 				</p>
 			</header>
 
 			<div class="mt-10">
 				<DashboardEmbed />
+			</div>
+
+			<div class="mt-10 rounded-card border border-line bg-white p-6 shadow-card sm:p-8">
+				<h3 class="text-base font-semibold tracking-tight text-ink">Как это считалось</h3>
+				<p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+					Пропуски обработаны по бизнес-семантике, а не формальным удалением; найден и исключён
+					технический сбой сплита (Ярославль); 53 теста по точкам — с явным учётом
+					множественных сравнений и мощности.
+				</p>
+				<a
+					href={`${base}projects/#methodology`}
+					class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
+				>
+					Полная методология — на странице проекта
+					<span aria-hidden="true">→</span>
+				</a>
 			</div>
 		</div>
 	</section>

@@ -7,6 +7,11 @@ export interface ProjectArtifact {
 	href: string;
 	/** Необязательная подпись: формат и размер. */
 	note?: string;
+	/**
+	 * Необязательное длинное пояснение: что внутри файла. Выводится абзацем
+	 * под блоком кнопок (`Artifacts.astro`), чтобы не ломать сетку кнопок.
+	 */
+	description?: string;
 }
 
 export interface ProjectCase {
@@ -31,14 +36,14 @@ export interface ProjectCase {
 export const projectCases: ProjectCase[] = [
 	{
 		slug: 'ab-test-push-vs-banner',
-		title: 'A/B-тест Push vs Баннер',
+		title: 'A/B-тест Push vs Баннер: сегментация эффекта и финансовый сценарий',
 		subtitle:
-			'Учебный проект для ретейлера SkyLenta: анализ 45 841 клиента, сегментация по 17 городам.',
+			'Анализ 45 841 клиента и 53 торговых точек в 17 городах: проверка гипотез, сегментация эффекта по точкам, интерактивный дашборд и ROI-калькулятор для сценарной оценки масштабирования.',
 		badge: 'Аналитика данных',
-		summary:
-			'Оценка эффективности маркетинговых каналов: пуш-уведомления vs баннеры. Данные учебные (синтетические).',
-		metrics: '+335 ₽ к среднему чеку · 32% точек с ростом · 38% значимых результатов',
-		metricsAccent: '38% значимых результатов',
+		summary: 'Оценка эффективности маркетинговых каналов: пуш-уведомления vs баннеры.',
+		metrics:
+			'Ключевые результаты: конверсия +4.27 п.п. (p < 0.001) · выручка на клиента +260.60 ₽ (p < 0.001) · значимый эффект в 17 из 53 точек, убыток в 3, недостаток мощности в 33',
+		metricsAccent: '17 из 53 точек',
 		conclusion:
 			'Пуш-уведомления дают прирост в среднем, но эффект неоднороден по городам — масштабировать без сегментации рискованно.',
 		tags: ['A/B-test', 'pandas', 'statistics', 'DataLens', 'Excel'],
@@ -46,26 +51,31 @@ export const projectCases: ProjectCase[] = [
 			{
 				label: 'Скачать ноутбук',
 				kind: 'download',
-				href: 'thesis-customer-segmentation.ipynb',
-				note: 'IPYNB · 296 КБ',
+				href: 'skylenta-ab-test-push-vs-banner.ipynb',
+				note: 'IPYNB · 316 КБ',
 			},
 			{
-				label: 'Посмотреть отчёт',
+				label: 'Посмотреть методологию и код',
 				kind: 'view',
-				href: 'thesis-customer-segmentation.html',
-				note: 'HTML · 674 КБ',
+				href: 'skylenta-ab-test-push-vs-banner.html',
+				note: 'HTML · 711 КБ',
+				description:
+					'Полный код очистки данных, проверки гипотез и расчёта мощности — Jupyter Notebook',
 			},
 			{
-				label: 'Открыть калькулятор',
+				label: 'Открыть ROI-калькулятор (Excel)',
 				kind: 'download',
-				href: 'skylenta-roi-calculator.xlsx',
-				note: 'XLSX · 277 КБ',
+				href: 'skylenta-ab-test-push-vs-banner-calculator.xlsx',
+				note: 'XLSX · 278 КБ',
+				description:
+					'Интерактивный инструмент: параметры N и MDE настраиваются, расчёт пересчитывается автоматически',
 			},
 			{
-				label: 'Сводный отчёт',
+				label: 'Сводный отчёт по 53 торговым точкам',
 				kind: 'download',
-				href: 'ab-test-push-vs-banner-report.xlsx',
-				note: 'XLSX · 11,3 КБ',
+				href: 'skylenta-ab-test-push-vs-banner-report.xlsx',
+				note: 'XLSX · 26,3 КБ',
+				description: 'Листы Positive / Negative / Neutral с diff, σ, p-value и финансовым вкладом',
 			},
 		],
 	},
