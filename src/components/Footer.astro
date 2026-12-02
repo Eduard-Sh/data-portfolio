@@ -77,3 +77,27 @@ const contacts = [
 		</div>
 	</div>
 </footer>
+
+<script>
+	/**
+	 * Ссылки-якоря вроде «Дашборд» ведут на `/#dashboard`. Первый клик браузер
+	 * обрабатывает сам, но повторный — нет: адрес уже содержит этот hash, URL не
+	 * меняется, и прокрутка не выполняется. Такие клики доводим вручную.
+	 */
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		const link = event.target.closest<HTMLAnchorElement>('a[href*="#"]');
+		if (!link) return;
+
+		const url = new URL(link.href, location.href);
+		const samePage = url.pathname === location.pathname;
+		if (!samePage || !url.hash || url.hash !== location.hash) return;
+
+		const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+		if (!target) return;
+
+		event.preventDefault();
+		target.scrollIntoView();
+	});
+</script>
