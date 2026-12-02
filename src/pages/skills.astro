@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Skills from '../components/Skills.astro';
 import Practice from '../components/Practice.astro';
@@ -11,7 +11,7 @@ const base = import.meta.env.BASE_URL;
 	title="Навыки — Эдуард Шарипов, аналитик данных"
 	description="Навыки аналитика данных: SQL и PostgreSQL, Python и pandas, статистика и A/B-тесты, DataLens и Excel. Каждый навык подтверждён кейсом или обучением."
 >
-	<div class="border-b border-line bg-white">
+	<div class="border-b border-line bg-surface">
 		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
 			<nav aria-label="Хлебные крошки" class="text-xs text-ink-muted">
 				<a href={base} class="transition-colors hover:text-brand-700">Главная</a>
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL;
 
 	<div class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
 		<div
-			class="flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
+			class="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
 		>
 			<div>
 				<h2 class="text-base font-semibold tracking-tight text-ink">Нужны доказательства, а не теги?</h2>
@@ -49,7 +49,7 @@ const base = import.meta.env.BASE_URL;
 			</div>
 			<a
 				href={`${base}projects/`}
-				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
 			>
 				Смотреть кейс
 				<span aria-hidden="true">→</span>

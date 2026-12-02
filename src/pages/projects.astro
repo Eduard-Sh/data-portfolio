@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseCard from '../components/CaseCard.astro';
 import Methodology from '../components/Methodology.astro';
@@ -19,7 +19,7 @@ const [projectCase] = projectCases;
 	title="Проекты — Эдуард Шарипов, аналитик данных"
 	description="Кейс A/B-теста Push vs Баннер: методология и подводные камни, ноутбук с расчётами, финансовый калькулятор и отчёт по 53 торговым точкам."
 >
-	<div class="border-b border-line bg-white">
+	<div class="border-b border-line bg-surface">
 		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
 			<nav aria-label="Хлебные крошки" class="text-xs text-ink-muted">
 				<a href={base} class="transition-colors hover:text-brand-700">Главная</a>
@@ -49,7 +49,7 @@ const [projectCase] = projectCases;
 				projectCase && (
 					<section
 						id="artifacts"
-						class="scroll-mt-24 rounded-card border border-line bg-white p-6 shadow-card sm:p-8"
+						class="scroll-mt-24 rounded-card border border-line bg-surface p-6 shadow-card sm:p-8"
 					>
 						<h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">Артефакты</h2>
 						<p class="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -65,7 +65,7 @@ const [projectCase] = projectCases;
 		</div>
 
 		<div
-			class="mt-12 flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
+			class="mt-12 flex flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
 		>
 			<div>
 				<h2 class="text-base font-semibold tracking-tight text-ink">Что стоит за кейсом?</h2>
@@ -76,7 +76,7 @@ const [projectCase] = projectCases;
 			</div>
 			<a
 				href={`${base}skills/`}
-				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
 			>
 				Навыки и стек
 				<span aria-hidden="true">→</span>

@@ -1,4 +1,4 @@
----
+﻿---
 import type { ProjectArtifact } from '../data/files';
 
 /**
@@ -39,8 +39,8 @@ const described = buttons.filter((button) => button.description);
 
 const baseButton =
 	'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-center text-sm font-semibold transition-colors sm:w-auto';
-const primaryButton = `${baseButton} bg-brand-600 text-white hover:bg-brand-700`;
-const secondaryButton = `${baseButton} border border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`;
+const primaryButton = `${baseButton} bg-accent text-white hover:bg-accent-hover`;
+const secondaryButton = `${baseButton} border border-line bg-surface text-ink hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`;
 ---
 
 <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">

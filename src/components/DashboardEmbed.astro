@@ -1,4 +1,4 @@
----
+﻿---
 /**
  * Публичный дашборд DataLens, встроенный через iframe.
  *
@@ -27,9 +27,13 @@ const {
 const embedSrc = `${src}${src.includes('?') ? '&' : '?'}_no_controls=1&_no_header=1`;
 ---
 
-<figure class="rounded-card border border-line bg-white p-2 shadow-card sm:p-3">
+<figure class="rounded-card border border-line bg-surface p-2 shadow-card sm:p-3">
+	<!--
+		Подложка под iframe всегда светлая (`bg-plate`): у DataLens нет тёмной темы,
+		а перекрашивать чужой документ через filter нельзя — ломаются графики и текст.
+	-->
 	<div
-		class="relative h-[480px] w-full overflow-hidden rounded-xl bg-surface-muted sm:h-auto sm:aspect-video"
+		class="relative h-[480px] w-full overflow-hidden rounded-xl bg-plate sm:h-auto sm:aspect-video"
 	>
 		<iframe
 			src={embedSrc}

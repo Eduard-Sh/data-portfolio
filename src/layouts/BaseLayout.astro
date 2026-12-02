@@ -36,7 +36,32 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#f8fafc" />
+		<script is:inline>
+			/*
+			 * Тема применяется до первой отрисовки: без этого на секунду вспыхивает
+			 * светлый фон (FOUC). Правила те же, что в ThemeToggle.astro: значение
+			 * 'system' — это отсутствие атрибута, дальше работает media query.
+			 */
+			(() => {
+				const root = document.documentElement;
+				let choice = 'system';
+				try {
+					const stored = localStorage.getItem('theme');
+					if (stored === 'light' || stored === 'dark') choice = stored;
+				} catch {
+					/* Хранилище недоступно (приватный режим) — остаётся системная тема. */
+				}
+				if (choice !== 'system') root.dataset.theme = choice;
+
+				const isDark =
+					choice === 'dark' ||
+					(choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				document
+					.querySelector('meta[name="theme-color"]')
+					?.setAttribute('content', isDark ? '#0f172a' : '#f8fafc');
+			})();
+		</script>
 		<title>{title}</title>
 	</head>
 	<body class="flex min-h-screen flex-col">

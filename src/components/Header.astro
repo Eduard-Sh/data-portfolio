@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 /** BASE_URL оканчивается на «/»: `${base}projects/` — без двойных слэшей. */
 const base = import.meta.env.BASE_URL;
 const withBase = (path = '') => `${base}${path}`;
@@ -13,13 +15,20 @@ const homeHref = links[0].href;
 const pathname = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-10 border-b border-line bg-white/85 backdrop-blur">
-	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur">
+	<div
+		class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
+	>
 		<a href={homeHref} class="text-base font-semibold tracking-tight text-ink">
 			Эдуард Шарипов<span class="text-brand-600">.</span>
 		</a>
 
-		<nav aria-label="Основная навигация">
+		{/* На мобильном переключатель стоит рядом с логотипом, навигация уходит второй строкой. */}
+		<div class="order-2 sm:order-3">
+			<ThemeToggle />
+		</div>
+
+		<nav aria-label="Основная навигация" class="order-3 w-full sm:order-2 sm:w-auto">
 			<ul class="flex items-center gap-1 text-sm font-medium sm:gap-2">
 				{
 					links.map(({ href, label }) => {

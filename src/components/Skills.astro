@@ -1,4 +1,4 @@
----
+﻿---
 import SkillProofIcon from './SkillProofIcon.astro';
 import { skillCards } from '../data/skills';
 import type { SkillProofKind } from '../data/skills';
@@ -36,7 +36,7 @@ const proofLabel: Record<SkillProofKind, string> = {
 	<div class="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
 		{
 			skillCards.map((card) => (
-				<article class="flex h-full flex-col rounded-card border border-line bg-white p-6 shadow-card">
+				<article class="flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card">
 					<p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">
 						{card.group}
 					</p>

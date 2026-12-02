@@ -4,7 +4,7 @@
  * Тема портфолио — Tailwind CSS v4, CSS-first.
  * Файл tailwind.config.js намеренно не используется: все токены
  * объявлены здесь и на лету превращаются в утилиты
- * (bg-brand-600, text-ink-muted, rounded-card, shadow-card, ...).
+ * (bg-accent, text-ink-muted, rounded-card, shadow-card, ...).
  * ------------------------------------------------------------------ */
 @theme {
 	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -29,10 +29,103 @@
 	--color-ink-muted: #475569;
 	--color-line: #e2e8f0;
 
+	/*
+	 * Светлая подложка под медиа: скриншот активности Stepik и iframe DataLens.
+	 * Остаётся светлой в обеих темах — сами картинки не перекрашиваются,
+	 * но на тёмном фоне не «горят» белым пятном без рамки и отступа.
+	 */
+	--color-plate: #ffffff;
+
+	/*
+	 * Роли акцента вынесены из шкалы brand-*: в тёмной теме заливка кнопки
+	 * и цвет текста-ссылки требуют разных оттенков, поэтому заливка primary-
+	 * кнопок идёт через bg-accent, а не bg-brand-600.
+	 */
+	--color-accent: #4f46e5;
+	--color-accent-hover: #4338ca;
+	--color-focus: #4f46e5;
+
 	/* Геометрия и тени карточек */
 	--radius-card: 1rem;
 	--shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.06);
 	--shadow-card-hover: 0 12px 28px -8px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+}
+
+/* ------------------------------------------------------------------
+ * Тёмная тема: те же имена токенов, другие значения.
+ *
+ * Значения заданы дважды намеренно: `[data-theme='dark']` — ручной выбор
+ * пользователя, media query — режим «системная». CSS не умеет применить
+ * один блок в двух контекстах, поэтому дублируются только присвоения,
+ * а палитра остаётся в одном месте — здесь.
+ *
+ * Поверхности инвертированы по роли, а не по яркости: в светлой теме
+ * карточка (#ffffff) светлее фона (#f8fafc), в тёмной — тоже светлее
+ * (#1e293b на #0f172a). Иначе карточки выглядели бы «дырами» в фоне.
+ *
+ * Шкала brand-* развёрнута: 50 — самый тёмный оттенок (фон бейджа),
+ * 900 — самый светлый. Компоненты не меняются, классы остаются прежними.
+ * brand-600/700 в тёмной теме работают только как текст: заливка
+ * primary-кнопок идёт через bg-accent.
+ * ------------------------------------------------------------------ */
+:root[data-theme='dark'] {
+	--color-surface: #1e293b;
+	--color-surface-muted: #0f172a;
+	--color-ink: #e2e8f0;
+	--color-ink-muted: #94a3b8;
+	--color-line: #475569;
+	--color-plate: #f1f5f9;
+
+	--color-accent: #554ce8;
+	--color-accent-hover: #5f57ee;
+	--color-focus: #a5b4fc;
+
+	--color-brand-50: #312e81;
+	--color-brand-100: #3730a3;
+	--color-brand-200: #6366f1;
+	--color-brand-300: #818cf8;
+	--color-brand-400: #a5b4fc;
+	--color-brand-500: #818cf8;
+	--color-brand-600: #a5b4fc;
+	--color-brand-700: #c7d2fe;
+	--color-brand-800: #e0e7ff;
+	--color-brand-900: #eef2ff;
+
+	/*
+	 * На тёмном фоне мягкие тени не читаются: карточки разделяет рамка line,
+	 * а тени остаются только как «глубина» под курсором.
+	 */
+	--shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.55), 0 1px 3px 0 rgb(0 0 0 / 0.4);
+	--shadow-card-hover: 0 16px 32px -12px rgb(0 0 0 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--color-surface: #1e293b;
+		--color-surface-muted: #0f172a;
+		--color-ink: #e2e8f0;
+		--color-ink-muted: #94a3b8;
+		--color-line: #475569;
+		--color-plate: #f1f5f9;
+
+		--color-accent: #554ce8;
+		--color-accent-hover: #5f57ee;
+		--color-focus: #a5b4fc;
+
+		--color-brand-50: #312e81;
+		--color-brand-100: #3730a3;
+		--color-brand-200: #6366f1;
+		--color-brand-300: #818cf8;
+		--color-brand-400: #a5b4fc;
+		--color-brand-500: #818cf8;
+		--color-brand-600: #a5b4fc;
+		--color-brand-700: #c7d2fe;
+		--color-brand-800: #e0e7ff;
+		--color-brand-900: #eef2ff;
+
+		--shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.55), 0 1px 3px 0 rgb(0 0 0 / 0.4);
+		--shadow-card-hover: 0 16px 32px -12px rgb(0 0 0 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.6);
+	}
 }
 
 @layer base {
@@ -41,11 +134,22 @@
 		scroll-behavior: smooth;
 	}
 
+	/* Ручная тёмная тема и системная (когда ручной выбор не сделан). */
+	html[data-theme='dark'] {
+		color-scheme: dark;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		html:not([data-theme='light']) {
+			color-scheme: dark;
+		}
+	}
+
 	body {
 		@apply bg-surface-muted font-sans text-ink antialiased;
 	}
 
 	:focus-visible {
-		@apply outline-2 outline-offset-2 outline-brand-600;
+		@apply outline-2 outline-offset-2 outline-focus;
 	}
 }
