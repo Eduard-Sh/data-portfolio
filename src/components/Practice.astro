@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import stepikActivity from '../assets/stepik-activity.png';
+import { stepikCertificates, stepikPractice } from '../data/skills';
+
+/**
+ * Блок «Постоянная практика»: скриншот активности Stepik и сертификаты.
+ *
+ * Скриншот — не иллюстрация, а подтверждение: рядом всегда стоит дата снятия
+ * (`updatedAt`) и ссылка на публичный профиль, где те же цифры можно проверить.
+ */
+const { profileUrl, joinedAt, solvedTasks, maxStreak, currentStreak, missedDays, updatedAt } =
+	stepikPractice;
+
+/** Разряды разделяем неразрывным пробелом, чтобы «1 854» не рвалось по строкам. */
+const formatCount = (value: number) => value.toLocaleString('ru-RU').replace(/\s/g, '\u00A0');
+---
+
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+	<div class="rounded-card border border-line bg-white p-6 shadow-card sm:p-8">
+		<header class="max-w-3xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Практика</p>
+			<h2 class="mt-3 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+				Постоянная практика
+			</h2>
+			<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+				Занимаюсь на Stepik с {joinedAt}: {formatCount(solvedTasks)} решённые задачи, максимальная
+				серия — {maxStreak} дней подряд. За всё время практики пропущено {missedDays} дней;
+				текущая серия — {currentStreak} дней.
+			</p>
+		</header>
+
+		<figure class="mt-6">
+			<a
+				href={profileUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="block overflow-hidden rounded-xl border border-line transition-colors hover:border-brand-300"
+			>
+				<Image
+					src={stepikActivity}
+					alt={`Активность на Stepik за последние 12 месяцев: ${formatCount(solvedTasks)} решённые задачи, максимальная серия ${maxStreak} дней, текущая серия ${currentStreak} дней`}
+					widths={[640, 960, 1408]}
+					sizes="(min-width: 1024px) 768px, 100vw"
+					loading="lazy"
+					class="h-auto w-full"
+				/>
+			</a>
+			<figcaption class="mt-3 text-xs leading-relaxed text-ink-muted">
+				Активность за последние 12 месяцев на публичном профиле Stepik, на {updatedAt} ·{' '}
+				<a
+					href={profileUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-semibold text-brand-700 transition-colors hover:text-brand-800"
+				>
+					Открыть профиль ↗
+				</a>
+			</figcaption>
+		</figure>
+
+		<div class="mt-8 border-t border-line pt-6">
+			<h3 class="text-base font-semibold tracking-tight text-ink">
+				Сертификаты с отличием (100% пройдено)
+			</h3>
+			<ul class="mt-4 space-y-2">
+				{
+					stepikCertificates.map(({ title, issuedAt, url }) => (
+						<li class="flex flex-wrap items-baseline gap-x-2 text-sm leading-relaxed">
+							<a
+								href={url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="font-medium text-ink underline decoration-line underline-offset-2 transition-colors hover:text-brand-700"
+							>
+								{title}
+							</a>
+							<span class="text-xs text-ink-muted">с отличием · {issuedAt}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

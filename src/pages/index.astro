@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout
 	title="Эдуард Шарипов — аналитик данных"
-	description="Портфолио аналитика данных: кейсы по продуктовой аналитике, дашбордам и A/B-тестам. SQL, Python, dbt, Power BI."
+	description="Портфолио аналитика данных: кейс A/B-теста с проверкой гипотез, дашбордом DataLens и финансовым калькулятором. SQL, Python, Excel, PostgreSQL."
 >
 	<Hero />
 
@@ -27,9 +27,8 @@ const base = import.meta.env.BASE_URL;
 					Кейс с измеримым результатом
 				</h2>
 				<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-					Вопрос бизнеса, проверяемые цифры и все артефакты в одном месте. Карточка собирается
-					из массива <code class="font-mono text-xs">projectCases</code> в
-					<code class="font-mono text-xs">src/data/files.ts</code>.
+					Вопрос бизнеса, проверяемые цифры и все артефакты в одном месте: от сырых данных до
+					финансового сценария.
 				</p>
 			</header>
 
@@ -43,6 +42,9 @@ const base = import.meta.env.BASE_URL;
 								</h3>
 								<p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
 									{featuredCase.subtitle}
+								</p>
+								<p class="mt-3 border-l-2 border-brand-200 pl-3 text-xs leading-relaxed text-ink-muted">
+									{featuredCase.source}
 								</p>
 								<p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">
 									{featuredCase.summary}

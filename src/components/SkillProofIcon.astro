@@ -1,0 +1,53 @@
+---
+import type { SkillProofKind } from '../data/skills';
+
+/**
+ * Иконка подтверждения навыка: кейс, обучение или производственный опыт.
+ *
+ * Смысл бейджа дублируется видимым текстом рядом, поэтому у иконки короткий
+ * aria-label с типом подтверждения — картинка не остаётся единственным носителем смысла.
+ */
+interface Props {
+	kind: SkillProofKind;
+}
+
+const { kind } = Astro.props;
+
+const icons: Record<SkillProofKind, { label: string; paths: string[] }> = {
+	case: {
+		label: 'подтверждение кейсом',
+		paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8.5 12.2l2.4 2.4 4.6-5'],
+	},
+	study: {
+		label: 'подтверждение обучением',
+		paths: [
+			'M12 7v14',
+			'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
+		],
+	},
+	experience: {
+		label: 'подтверждение производственным опытом',
+		paths: [
+			'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z',
+			'M14 2v6h6',
+			'M16 13H8',
+			'M16 17H8',
+			'M10 9H8',
+		],
+	},
+};
+---
+
+<svg
+	class="mt-0.5 size-3.5 shrink-0 text-brand-600"
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.8"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	role="img"
+	aria-label={icons[kind].label}
+>
+	{icons[kind].paths.map((d) => <path d={d} />)}
+</svg>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Skills from '../components/Skills.astro';
+import Practice from '../components/Practice.astro';
 
 /** BASE_URL оканчивается на «/»: хлебные крошки и CTA собираются без двойных слэшей. */
 const base = import.meta.env.BASE_URL;
@@ -8,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout
 	title="Навыки — Эдуард Шарипов, аналитик данных"
-	description="Стек аналитика данных: SQL, Python, dbt, Power BI, продуктовая аналитика и A/B-тесты."
+	description="Навыки аналитика данных: SQL и PostgreSQL, Python и pandas, статистика и A/B-тесты, DataLens и Excel. Каждый навык подтверждён кейсом или обучением."
 >
 	<div class="border-b border-line bg-white">
 		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -22,27 +23,32 @@ const base = import.meta.env.BASE_URL;
 				Навыки и инструменты
 			</h1>
 			<p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-				Работаю на стыке аналитики и инженерии: пишу SQL, собираю витрины в dbt, строю
-				дашборды и проверяю гипотезы статистикой. Ниже — карта компетенций без округления в
-				свою пользу.
+				Перешёл в аналитику из промышленности: до декабря 2025 года руководил техническими
+				проектами в нефтегазе — от формирования ТЗ до приёмки работ. В 2026 году прошёл
+				переподготовку «Аналитик данных» (РАНХиГС и СКАЕНГ); дипломный проект — A/B-тест для
+				ретейлера — опубликован в разделе «Проекты». Каждый навык ниже либо доказан кейсом, либо
+				подтверждён обучением, практикой или производственным опытом.
 			</p>
 		</div>
 	</div>
 
 	<Skills />
 
+	<Practice />
+
 	<div class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
 		<div
 			class="flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
 		>
 			<div>
-				<h2 class="text-base font-semibold tracking-tight text-ink">Нужны примеры работ?</h2>
+				<h2 class="text-base font-semibold tracking-tight text-ink">Нужны доказательства, а не теги?</h2>
 				<p class="mt-1 text-sm text-ink-muted">
-					Кейс с измеримым результатом и стек — на главной странице.
+					Дипломный проект программы «Аналитик данных»: живой дашборд, методология с проверкой
+					гипотез и все артефакты.
 				</p>
 			</div>
 			<a
-				href={`${base}#projects`}
+				href={`${base}projects/`}
 				class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
 			>
 				Смотреть кейс
