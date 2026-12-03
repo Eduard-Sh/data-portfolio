@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import CaseCard from '../components/CaseCard.astro';
 import DashboardEmbed from '../components/DashboardEmbed.astro';
 import { projectCases } from '../data/files';
+import { person, siteName } from '../data/site';
 
 /** На главной — флагманский A/B-кейс и два продолжения по розничной витрине. */
 const featuredCase = projectCases.find(
@@ -13,12 +14,55 @@ const otherCases = projectCases.filter((projectCase) => projectCase.slug !== fea
 
 /** Все внутренние ссылки идут через BASE_URL — сайт живёт в подкаталоге /data-portfolio/. */
 const base = import.meta.env.BASE_URL;
+
+const description =
+	'Портфолио аналитика данных: A/B-тест, подготовка розничных данных и EDA — методология, ноутбуки, отчёты и дашборд DataLens. SQL, Python, Excel, PostgreSQL.';
+
+const siteURL = Astro.site ?? Astro.url.origin;
+const homeURL = new URL(base, siteURL).href;
+const personId = `${homeURL}#person`;
+
+/** WebSite — общая сущность сайта; ProfilePage + Person — кто автор портфолио. */
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		'@id': `${homeURL}#website`,
+		url: homeURL,
+		name: siteName,
+		description,
+		inLanguage: 'ru',
+		publisher: {
+			'@id': personId,
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		'@id': `${homeURL}#profile`,
+		url: homeURL,
+		name: `${person.name} — ${person.jobTitle}`,
+		description: person.description,
+		inLanguage: 'ru',
+		isPartOf: {
+			'@id': `${homeURL}#website`,
+		},
+		mainEntity: {
+			'@type': 'Person',
+			'@id': personId,
+			name: person.name,
+			jobTitle: person.jobTitle,
+			description: person.description,
+			url: homeURL,
+			email: person.email,
+			sameAs: [person.telegram],
+			knowsAbout: person.knowsAbout,
+		},
+	},
+];
 ---
 
-<BaseLayout
-	title="Эдуард Шарипов — аналитик данных"
-	description="Портфолио аналитика данных: A/B-тест, подготовка розничных данных и EDA — методология, ноутбуки, отчёты и дашборд DataLens. SQL, Python, Excel, PostgreSQL."
->
+<BaseLayout title="Эдуард Шарипов — аналитик данных" description={description} jsonLd={jsonLd}>
 	<Hero />
 
 	<section id="projects" class="scroll-mt-24 border-b border-line">

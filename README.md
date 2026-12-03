@@ -23,9 +23,11 @@
 ├── package.json
 ├── tsconfig.json
 ├── public/
-│   └── files/                # публичные артефакты кейсов: CSV, IPYNB, HTML, TXT, XLSX
+│   ├── files/                # публичные артефакты кейсов: CSV, IPYNB, HTML, TXT, XLSX
+│   └── og/                   # уникальные OG-обложки кейсов (og-cover.png — общая)
 ├── scripts/
 │   ├── prepare-artifacts.py  # sanitized-копии розничных ноутбуков/отчётов, CSV и графиков
+│   ├── generate-og-cover.py  # общая и три кейсовые OG-обложки 1200×630
 │   └── fix-nb-alt.py         # post-processing alt-текстов в HTML-версиях ноутбуков
 └── src/
     ├── assets/
@@ -48,6 +50,7 @@
     │   └── Footer.astro      # подвал
     ├── data/
     │   ├── files.ts          # кейсы, артефакты и методологии для /projects/
+    │   ├── site.ts           # имя, роль и контакты для метатегов и JSON-LD
     │   ├── ab-test-methodology.ts
     │   ├── retail-data-prep-methodology.ts
     │   ├── retail-eda-methodology.ts
@@ -77,6 +80,7 @@
 | `npm run dev` | dev-сервер на `http://localhost:4321` |
 | `npm run build` | production-сборка в `./dist/` |
 | `npm run preview` | локальный просмотр сборки |
+| `python scripts/generate-og-cover.py` | пересобрать OG-обложки (нужен `Pillow`) |
 
 ## Публикация
 
@@ -98,6 +102,28 @@
 
 Проверить сборку под GitHub Pages локально: `npm run build`, затем `npm run preview` и открыть
 `http://localhost:4321/data-portfolio/` — ссылки должны начинаться с `/data-portfolio/`.
+
+## SEO, OG и JSON-LD
+
+`BaseLayout.astro` принимает необязательные `ogImage`, `ogImageAlt` и `jsonLd`. По умолчанию
+используется общая обложка `public/og-cover.png`; страницы кейсов передают
+`og/<slug>.png` и структурированные данные. Обложки пересобираются скриптом:
+
+```powershell
+python -m pip install Pillow
+python scripts/generate-og-cover.py
+npm run build
+```
+
+JSON-LD:
+
+- главная — `WebSite` + `ProfilePage` с `Person`;
+- `/projects/` — `CollectionPage` с `ItemList`;
+- страница кейса — `CreativeWork` + `BreadcrumbList`.
+
+`@astrojs/sitemap` создаёт `sitemap-index.xml` и `sitemap-0.xml`; `public/robots.txt`
+разрешает обход сайта. Для индексации в Search Console и Яндекс.Вебмастере указывайте
+`https://eduard-sh.github.io/data-portfolio/sitemap-index.xml`.
 
 ## Как работать с git
 

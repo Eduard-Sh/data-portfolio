@@ -2,18 +2,28 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { siteName } from '../data/site';
 
 interface Props {
 	title: string;
 	description?: string;
 	/** OG-тип страницы: website для разделов, article для кейсов. */
 	type?: 'website' | 'article';
+	/** Путь к OG-обложке относительно BASE_URL. */
+	ogImage?: string;
+	/** Alt для OG-обложки. */
+	ogImageAlt?: string;
+	/** JSON-LD: один объект или массив объектов schema.org. */
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
 	title,
 	description = 'Портфолио аналитика данных: кейсы с метриками, стек и навыки — SQL, Python, Excel, DataLens, A/B-тесты.',
 	type = 'website',
+	ogImage = 'og-cover.png',
+	ogImageAlt = siteName,
+	jsonLd,
 } = Astro.props;
 
 /** BASE_URL оканчивается на «/», поэтому склейка не даёт двойных слэшей. */
@@ -27,7 +37,10 @@ const faviconIco = `${base}favicon.ico`;
  */
 const site = Astro.site ?? Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, site);
-const ogImageURL = new URL(`${base}og-cover.png`, site);
+const ogImageURL = new URL(`${base}${ogImage.replace(/^\/+/, '')}`, site);
+
+/** Экранируем `<`, чтобы данные не могли закрыть script и сломать разметку. */
+const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
 ---
 
 <!doctype html>
@@ -44,7 +57,7 @@ const ogImageURL = new URL(`${base}og-cover.png`, site);
 		<meta name="theme-color" content="#f8fafc" />
 		<meta property="og:locale" content="ru_RU" />
 		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content="Эдуард Шарипов — аналитик данных" />
+		<meta property="og:site_name" content={siteName} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL.href} />
@@ -52,12 +65,17 @@ const ogImageURL = new URL(`${base}og-cover.png`, site);
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Эдуард Шарипов — аналитик данных" />
+		<meta property="og:image:alt" content={ogImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL.href} />
-		<meta name="twitter:image:alt" content="Эдуард Шарипов — аналитик данных" />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
+		{
+			jsonLdString && (
+				<script type="application/ld+json" is:inline set:html={jsonLdString}></script>
+			)
+		}
 		<script is:inline>
 			/*
 			 * Тема применяется до первой отрисовки: без этого на секунду вспыхивает
