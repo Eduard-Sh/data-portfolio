@@ -24,7 +24,10 @@
 ├── tsconfig.json
 ├── public/
 │   ├── files/                # публичные артефакты кейсов: CSV, IPYNB, HTML, TXT, XLSX
-│   └── og/                   # уникальные OG-обложки кейсов (og-cover.png — общая)
+│   ├── og/                   # уникальные OG-обложки кейсов (og-cover.png — общая)
+│   ├── googlef6fb006c41726e87.html # подтверждение Google Search Console
+│   ├── yandex_9fc9a2b5b6850c7f.html # копия файла Яндекса для project URL
+│   └── robots.txt            # справочная копия; корневой robots.txt — в user-site
 ├── scripts/
 │   ├── prepare-artifacts.py  # sanitized-копии розничных ноутбуков/отчётов, CSV и графиков
 │   ├── generate-og-cover.py  # общая и три кейсовые OG-обложки 1200×630
@@ -121,8 +124,23 @@ JSON-LD:
 - `/projects/` — `CollectionPage` с `ItemList`;
 - страница кейса — `CreativeWork` + `BreadcrumbList`.
 
-`@astrojs/sitemap` создаёт `sitemap-index.xml` и `sitemap-0.xml`; `public/robots.txt`
-разрешает обход сайта. Для индексации в Search Console и Яндекс.Вебмастере указывайте
+`@astrojs/sitemap` создаёт `sitemap-index.xml` и `sitemap-0.xml`.
+
+Для домена `https://eduard-sh.github.io` корневой `robots.txt` лежит в отдельном
+репозитории `Eduard-Sh.github.io` (ветка `main`, GitHub Pages из корня). Там же — файл
+подтверждения Яндекса `yandex_9fc9a2b5b6850c7f.html`; удалять его нельзя, пока он нужен
+Вебмастеру. В этом репозитории остаётся копия файла для project-URL, но для корневого
+свойства используется файл в корне домена.
+
+`public/robots.txt` этого проекта отдаётся по адресу `/data-portfolio/robots.txt` и служит
+только справочной копией: поисковики читают `robots.txt` только из корня домена. Корневой
+файл указывает на `https://eduard-sh.github.io/data-portfolio/sitemap-index.xml`.
+
+`public/googlef6fb006c41726e87.html` — файл подтверждения Google Search Console для
+URL-префикса `https://eduard-sh.github.io/data-portfolio/`; удалять его тоже нельзя, пока
+подтверждение используется.
+
+Для индексации в Search Console и Яндекс.Вебмастере указывайте
 `https://eduard-sh.github.io/data-portfolio/sitemap-index.xml`.
 
 ## Как работать с git
