@@ -1,11 +1,20 @@
-﻿---
+---
+import type { Methodology } from '../data/files';
+import InlineText from './InlineText.astro';
+
 /**
- * Секция «Методология и подводные камни» для `/projects/`.
+ * Секция «Методология» для страницы кейса.
  *
- * Текст — часть кейса SkyLenta, поэтому компонент не принимает props: он
- * документирует конкретный эксперимент (исключение Ярославля, 53 ТТ, Уэлч).
- * Якорь `methodology` нужен для тизера на главной: `/projects/#methodology`.
+ * Контент приходит из `src/data/*-methodology.ts`: компонент не знает
+ * ни одного факта о конкретном кейсе. Якорь `methodology` нужен для
+ * тизера на главной: `/projects/#methodology` и `/projects/<slug>/#methodology`.
  */
+interface Props {
+	methodology: Methodology;
+}
+
+const { methodology } = Astro.props;
+const { title = 'Методология и подводные камни', intro, blocks } = methodology;
 ---
 
 <section
@@ -13,184 +22,46 @@
 	class="scroll-mt-24 rounded-card border border-line bg-surface p-6 shadow-card sm:p-8"
 >
 	<h2 class="text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-		Методология и подводные камни
+		{title}
 	</h2>
 
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Дипломный проект программы «Аналитик данных» (СКАЕНГ). Данные синтетические; методология,
-		проверка гипотез и инструменты воспроизводимы на реальных данных.
-	</p>
+	{
+		intro && (
+			<p class="mt-3 text-sm leading-relaxed text-ink-muted">
+				<InlineText text={intro} />
+			</p>
+		)
+	}
 
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Дизайн эксперимента и данные
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Синтетический датасет ретейлера SkyLenta: 37 989 заказов в исходном листе (37 401 после
-		удаления 588 записей без <code class="font-mono text-xs">id_client</code>), период
-		04.06.2022–29.08.2022 (≈ 3 месяца), 55 605 клиентов, справочник из 66 торговых точек в 23
-		городах. Сплит по клиентам (<code class="font-mono text-xs">nflag_test</code>) фактически не
-		50/50: 29 811 контроль (53.61%) и 25 794 тест (46.39%). Пересечений между группами нет.
-		После очистки в анализ вошли 45 841 клиент и 53 торговые точки в 17 городах.
-	</p>
+	{
+		blocks.map((block) => (
+			<div>
+				<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
+					{block.heading}
+				</h3>
 
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Предобработка: пропуски с бизнес-семантикой
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Формальное удаление строк с пропусками здесь неприменимо — пропуски имеют разный смысл:
-	</p>
-	<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
-		<li>
-			<strong class="font-semibold text-ink">
-				<code class="font-mono text-xs">id_client</code> — 588 записей (1.55%)
-			</strong>: удаляются. Без ключа клиента заказ нельзя связать ни с группой эксперимента, ни
-			с торговой точкой.
-		</li>
-		<li>
-			<strong class="font-semibold text-ink">
-				<code class="font-mono text-xs">amt_payment</code> — 2 144 (5.64%) и
-				<code class="font-mono text-xs">dtime_pay</code> — 2 429 (6.39%)
-			</strong>: сохраняются. Заказ оформлен, но сумма или дата не зафиксированы. Строки остаются
-			в счётчиках заказов; при этом клиент, у которого нет ни одного заказа с валидной суммой,
-			не считается сконвертировавшимся (<code class="font-mono text-xs">is_paid = n_orders_valid > 0</code>).
-			Это консервативно по отношению к CR. Средний чек и выручка считаются только по валидным
-			суммам, временные ряды — по валидным датам.
-		</li>
-		<li>
-			<strong class="font-semibold text-ink">Замена пропусков нулями исключена</strong>: для
-			сумм это исказило бы чек и выручку, для дат — временную структуру, для идентификаторов —
-			создало бы фиктивные сущности.
-		</li>
-		<li>
-			<strong class="font-semibold text-ink">
-				<code class="font-mono text-xs">dtime_ad</code> — 249 записей (0.45%)
-			</strong>: клиенты остаются в знаменателе CR; атрибуция по времени не проводилась —
-			используются все покупки за период.
-		</li>
-	</ul>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Целостность соединений проверена: множества <code class="font-mono text-xs">id_trading_point</code>
-		в «Clients» и «Region_dict» совпадают полностью (66 из 66), дубликатов по ключу нет — город
-		восстанавливается для каждой транзакции без потери наблюдений.
-	</p>
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Проверка баланса выборки и сбой в Ярославле
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Фактический сплит 53.61% контроль / 46.39% тест — ограничение дизайна, и оно не связано с
-		Ярославлем: после исключения города остаётся 29 282 контроль / 25 237 тест (53.7% / 46.3%).
-	</p>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Отдельно обнаружена аномалия в Ярославле: конверсия в тесте 0.00% (0 из 557) против 55.39%
-		(293 из 529) в контроле, а 302 из 710 клиентов тестовой группы с заказами без валидной суммы
-		приходились на этот город. Это технический сбой, а не эффект. Город исключён (1 086
-		клиентов); доля клиентов с заказами без валидной суммы выровнялась — 1.32% контроль против
-		1.62% тест (до исключения 1.30% / 2.75%).
-	</p>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Далее удалены 12 торговых точек с пустой или нулевой группой (8 678 клиентов). Итоговая
-		выборка — 23 130 контроль / 22 711 тест. Её баланс — следствие удаления вырожденных ТТ, а не
-		исправление исходного сплита.
-	</p>
+				{block.paragraphs?.map((paragraph) => (
+					<p class="mt-3 text-sm leading-relaxed text-ink-muted">
+						<InlineText text={paragraph} />
+					</p>
+				))}
 
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Метрики: что основное, а что диагностическое
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Основная метрика — <strong class="font-semibold text-ink">средняя выручка на клиента за
-		период, включая клиентов без покупок</strong>. Именно она используется для
-		<code class="font-mono text-xs">diff</code>, t-статистики, p-value и меток
-		<code class="font-mono text-xs">positive/negative/neutral</code>.
-	</p>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">Диагностические метрики:</p>
-	<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
-		<li><strong class="font-semibold text-ink">CR</strong> — доля клиентов с покупкой, показывает охват;</li>
-		<li>
-			<strong class="font-semibold text-ink">AOV</strong> — средний чек только среди купивших,
-			поэтому его сдвиг может отражать как рост чека, так и селективную конверсию.
-		</li>
-	</ul>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Смешивать их нельзя: точка может стать <code class="font-mono text-xs">positive</code> за счёт
-		конверсии при почти неизменном AOV. Итог по сети: CR 54.19% против 49.92% (+4.27 п.п.,
-		p &lt; 0.001), выручка на клиента +260.60 ₽ (p &lt; 0.001), AOV +135.69 ₽ (p = 0.000112) —
-		эффект достигается в основном за счёт роста конверсии.
-	</p>
+				{block.bullets && (
+					<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
+						{block.bullets.map((bullet) => (
+							<li>
+								<InlineText text={bullet} />
+							</li>
+						))}
+					</ul>
+				)}
 
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Статистические тесты
-	</h3>
-	<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
-		<li>
-			Средние в <code class="font-mono text-xs">test_calc</code> сравниваются t-критерием
-			Стьюдента, как задано методикой. Метки ТТ в отчёте выставлены по Уэлчу
-			(<code class="font-mono text-xs">equal_var=False</code>) — он устойчив к неравенству
-			дисперсий. Проверка в ноутбуке показала: метки по Стьюденту и Уэлчу совпадают на всех 53 ТТ
-			(0 расхождений), максимальная разница p-value 0.0061, ближайшая к порогу точка — 0.0369
-			против 0.0365.
-		</li>
-		<li>
-			Распределения дополнительно проверены критерием Манна-Уитни. Расхождения интерпретируются:
-			в Санкт-Петербурге t-тест по AOV значим (p = 0.0219), а Манн-Уитни нет (p = 0.0893) — рост
-			среднего может держаться на единичных крупных покупках при несдвинутой медиане.
-		</li>
-	</ul>
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Множественные сравнения и мощность
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		53 теста на уровне α = 0.05 без поправки дают ожидаемо 2–3 ложноположительных срабатывания.
-		Positive-метки — кандидаты на приоритизацию и репликацию; решение о масштабировании
-		принимается на уровне кластеров. В Москве, Санкт-Петербурге и Самаре есть значимые
-		positive-точки, но в Москве есть и значимая negative-точка (9931, p = 0.0367), поэтому решение
-		по городу требует отдельного разбора.
-	</p>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Для 33 neutral-точек отсутствие значимости не означает «эффекта нет». Расчёт по формуле
-		n ≈ 16σ²/MDE² при MDE = 1 000 ₽ и σ контрольной группы даёт от 44 до 345 наблюдений на группу
-		на точку (88–690 на точку суммарно). Разброс обусловлен сигмами точек (2 500–4 700 ₽):
-		суммирование идёт по фактическим сигмам каждой ТТ, а не по средней. Суммарно по 33
-		neutral-точкам — 4 437 на группу, 8 874 с обеими группами. Часть точек до этого объёма не
-		дотягивает — это ограничение мощности, а не доказательство отсутствия эффекта. MDE
-		настраивается в калькуляторе.
-	</p>
-
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">
-		Консервативность финансовой оценки
-	</h3>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		В баланс калькулятора входят только статистически значимые точки: прирост +2 627 723 ₽
-		(17 positive), потери −253 216 ₽ (3 negative), баланс +2 374 507 ₽ при N = 10 000 клиентов на
-		группу. Вклад neutral-точек (≈ +318 тыс. ₽ по той же формуле) сознательно не заложен.
-	</p>
-	<p class="mt-3 text-sm leading-relaxed text-ink-muted">
-		Сумма по 53 ТТ (2 692 426 ₽) не равна 10 000 × 260.60 ≈ 2 606 тыс. ₽: калькулятор взвешивает
-		точки по доле клиентов и по фактическому соотношению тест/контроль внутри ТТ, а не масштабирует
-		средний эффект по сети. Это сценарная оценка по значимым ТТ, а не точный прогноз.
-	</p>
-
-	<h3 class="mt-8 text-base font-semibold tracking-tight text-ink sm:text-lg">Ограничения</h3>
-	<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
-		<li>
-			Множественные сравнения без поправки (53 теста) — компенсированы интерпретацией на уровне
-			кластеров.
-		</li>
-		<li>Короткий горизонт (3 месяца) — удержание и сезонность не оценены.</li>
-		<li>
-			Анализ на уровне клиента, а не сессии; для продакшена корректнее кластерные стандартные
-			ошибки по ТТ.
-		</li>
-		<li>
-			Исходный сплит 53.61/46.39 — ограничение; итоговый баланс 23 130/22 711 получен после
-			удаления вырожденных ТТ.
-		</li>
-		<li>CR консервативен: 1 099 клиентов с заказами без валидной суммы считаются непокупателями.</li>
-		<li>
-			Наблюдения внутри торговой точки не полностью независимы — направление доработки, а не
-			блокер выводов.
-		</li>
-	</ul>
-
+				{block.note && (
+					<p class="mt-3 border-l-2 border-brand-200 pl-3 text-sm leading-relaxed text-ink-muted">
+						<InlineText text={block.note} />
+					</p>
+				)}
+			</div>
+		))
+	}
 </section>
-
-

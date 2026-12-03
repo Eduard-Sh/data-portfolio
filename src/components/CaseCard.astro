@@ -6,10 +6,32 @@ import type { ProjectCase } from '../data/files';
  * Кнопки-артефакты живут в отдельном `Artifacts.astro` — на `/projects/` они идут
  * после секции методологии, поэтому карточка их не рендерит.
  */
-interface Props extends ProjectCase {}
+interface Props extends ProjectCase {
+	/** На странице кейса заголовок карточки — `h1`, на списке — `h2`. */
+	headingLevel?: 'h1' | 'h2' | 'h3';
+	/** Ссылка на отдельную страницу кейса; на самой странице не передаётся. */
+	detailHref?: string;
+}
 
-const { title, subtitle, badge, source, summary, metrics, metricsAccent, conclusion, tags } =
-	Astro.props;
+const {
+	slug,
+	title,
+	subtitle,
+	badge,
+	source,
+	status,
+	summary,
+	metrics,
+	metricsAccent,
+	conclusion,
+	tags,
+	headingLevel = 'h2',
+	detailHref,
+} = Astro.props;
+
+const Heading = headingLevel === 'h1' ? 'h1' : headingLevel === 'h3' ? 'h3' : 'h2';
+const headingClass =
+	headingLevel === 'h1' ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl';
 
 /**
  * Акцент в строке метрик: подсвечиваем только найденный фрагмент, остальное оставляем текстом.
@@ -31,7 +53,8 @@ const metricsParts = splitMetrics(metrics, metricsAccent);
 ---
 
 <article
-	class="rounded-card border border-line bg-surface p-6 shadow-card transition duration-200 hover:border-brand-200 hover:shadow-card-hover sm:p-8"
+	id={`case-${slug}`}
+	class="scroll-mt-24 rounded-card border border-line bg-surface p-6 shadow-card transition duration-200 hover:border-brand-200 hover:shadow-card-hover sm:p-8"
 >
 	<span
 		class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700"
@@ -54,13 +77,18 @@ const metricsParts = splitMetrics(metrics, metricsAccent);
 		{badge}
 	</span>
 
-	<h2 class="mt-4 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
+	<Heading class:list={['mt-4 text-balance font-bold tracking-tight text-ink', headingClass]}>
+		{title}
+	</Heading>
 
 	<p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{subtitle}</p>
 
-	<p class="mt-3 border-l-2 border-brand-200 pl-3 text-xs leading-relaxed text-ink-muted">
-		{source}
-	</p>
+	<div class="mt-3 border-l-2 border-brand-200 pl-3">
+		<p class="text-xs leading-relaxed text-ink-muted">{source}</p>
+		<p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-brand-700">
+			{status}
+		</p>
+	</div>
 
 	<p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">{summary}</p>
 
@@ -91,4 +119,16 @@ const metricsParts = splitMetrics(metrics, metricsAccent);
 			))
 		}
 	</ul>
+
+	{
+		detailHref && (
+			<a
+				href={detailHref}
+				class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-accent"
+			>
+				Разобрать кейс
+				<span aria-hidden="true">→</span>
+			</a>
+		)
+	}
 </article>

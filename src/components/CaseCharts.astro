@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectChart } from '../data/files';
+
+interface Props {
+	charts: ProjectChart[];
+}
+
+const { charts } = Astro.props;
+---
+
+<div class="space-y-8">
+	{
+		charts.map((chart) => (
+			<figure>
+				<div class="rounded-card border border-line bg-plate p-2 shadow-card sm:p-3">
+					<Image
+						src={chart.src}
+						alt={chart.alt}
+						widths={[480, 720, 1080]}
+						sizes="(min-width: 1024px) 896px, 100vw"
+						loading="lazy"
+						class="h-auto w-full rounded-xl"
+					/>
+				</div>
+				<figcaption class="mt-3 px-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+					{chart.caption}
+				</figcaption>
+			</figure>
+		))
+	}
+</div>

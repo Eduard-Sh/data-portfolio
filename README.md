@@ -1,6 +1,6 @@
 # Портфолио аналитика данных
 
-Одностраничный сайт-портфолио на **Astro 7** со стилями **Tailwind CSS 4** (Vite-плагин, тема объявлена в CSS через `@theme`).
+Многостраничный сайт-портфолио на **Astro 7** со стилями **Tailwind CSS 4** (Vite-плагин, тема объявлена в CSS через `@theme`). Главная, каталог проектов, отдельная страница каждого кейса и страница навыков собираются статически.
 
 ## Стек
 
@@ -22,28 +22,45 @@
 ├── astro.config.mjs          # vite.plugins: [tailwindcss()]
 ├── package.json
 ├── tsconfig.json
-├── public/                   # favicon.svg, favicon.ico + files/ (артефакты кейса)
+├── public/
+│   └── files/                # публичные артефакты кейсов: CSV, IPYNB, HTML, TXT, XLSX
 ├── scripts/
-│   └── fix-nb-alt.py         # post-processing alt-текстов в HTML-версии ноутбука
+│   ├── prepare-artifacts.py  # sanitized-копии розничных ноутбуков/отчётов, CSV и графиков
+│   └── fix-nb-alt.py         # post-processing alt-текстов в HTML-версиях ноутбуков
 └── src/
     ├── assets/
-    │   └── edward-sharipov.png # фото для карточки «Профиль» (оптимизируется astro:assets)
+    │   ├── edward-sharipov.png # фото для карточки «Профиль»
+    │   ├── stepik-activity.png # подтверждение практики на странице навыков
+    │   └── projects/retail-eda/ # три PNG для галереи EDA
     ├── components/
     │   ├── Header.astro      # липкая навигация
     │   ├── Hero.astro        # первый экран, карточка «Профиль» с фото
     │   ├── DashboardEmbed.astro # iframe публичного дашборда DataLens
     │   ├── CaseCard.astro    # карточка кейса: метрики, вывод, стек (props)
-    │   ├── Methodology.astro # секция «Методология и подводные камни» (якорь #methodology)
-    │   ├── Artifacts.astro   # кнопки артефактов + пояснения под ними (props)
+    │   ├── CaseCharts.astro  # галерея графиков кейса
+    │   ├── Methodology.astro # методология с блоками и якорем #methodology
+    │   ├── Artifacts.astro   # группы кнопок артефактов + пояснения
+    │   ├── InlineText.astro  # безопасный инлайн-формат `код` и **жирный**
     │   ├── Skills.astro      # секция навыков
+    │   ├── SkillProofIcon.astro # иконка подтверждения навыка
+    │   ├── Practice.astro    # блок практики
+    │   ├── ThemeToggle.astro # переключатель светлой/тёмной темы
     │   └── Footer.astro      # подвал
     ├── data/
-    │   └── files.ts          # кейсы и артефакты для /projects/
+    │   ├── files.ts          # кейсы, артефакты и методологии для /projects/
+    │   ├── ab-test-methodology.ts
+    │   ├── retail-data-prep-methodology.ts
+    │   ├── retail-eda-methodology.ts
+    │   └── skills.ts
     ├── layouts/
     │   └── BaseLayout.astro  # html-оболочка, meta, global.css
+    ├── lib/
+    │   └── inline.ts         # парсер инлайн-разметки
     ├── pages/
-    │   ├── index.astro       # Hero + featured-кейс + дашборд + тизер методологии
-    │   ├── projects.astro    # кейс: карточка → методология → артефакты
+    │   ├── index.astro       # Hero + кейсы + дашборд
+    │   ├── projects/
+    │   │   ├── index.astro   # каталог кейсов: featured + остальные карточки
+    │   │   └── [slug].astro  # страница кейса по slug
     │   └── skills.astro      # страница навыков
     └── styles/
         └── global.css        # @import "tailwindcss" + @theme
@@ -92,7 +109,11 @@
 
 ## Как добавить кейс
 
-Допишите объект в массив `projectCases` (`src/data/files.ts`) — карточка появится на `/projects/`:
+Кейсы живут в массиве `projectCases` (`src/data/files.ts`). По нему автоматически собираются
+карточки на главной и в `/projects/`, а также отдельная страница `/projects/<slug>/`
+(`src/pages/projects/[slug].astro`).
+
+Минимальный объект:
 
 ```ts
 {
@@ -101,58 +122,53 @@
   subtitle: 'Контекст одной строкой: для кого и на каких данных.',
   badge: 'Excel',
   summary: 'Одна-две строки о задаче и результате.',
+  description: 'Более длинное описание для meta description страницы кейса.',
   metrics: '+12% к конверсии',
   conclusion: 'Что с этим делать бизнесу.',
+  source: 'Учебный кейс · данные синтетические',
+  status: 'Учебный кейс',
   tags: ['SQL', 'Power BI'],
   artifacts: [
-    { label: 'Скачать файл', kind: 'download', href: 'new-case.xlsx', note: 'XLSX · 120 КБ' },
+    {
+      title: 'Файлы кейса',
+      artifacts: [
+        { label: 'Скачать файл', kind: 'download', href: 'new-case.xlsx', note: 'XLSX · 120 КБ' },
+      ],
+    },
   ],
+  methodology: {
+    blocks: [
+      { heading: 'Задача и данные', paragraphs: ['Что считалось и на каких данных.'] },
+    ],
+  },
+  // charts, dashboard и related — опциональны
 }
 ```
 
-На главной показывается одна карточка — кейс со `slug: 'ab-test-push-vs-banner'`
-(`featuredCase` в `src/pages/index.astro`); чтобы вывести другой кейс, поменяйте slug там.
-Там же под карточкой идёт серая строка «Следующие кейсы в работе».
+`artifacts` — массив **групп**, а не плоский список: группа отделяет основные файлы от
+доказательств и получает собственный заголовок и описание. `methodology` обязательна: без неё
+секция методологии на странице кейса не отрисуется.
 
-## Кейсы и артефакты (`/projects/`)
+На главной флагманским считается кейс со `slug: 'ab-test-push-vs-banner'` (`featuredCase` в
+`src/pages/index.astro`); остальные автоматически попадают в сетку ниже. В `/projects/` первый
+кейс массива занимает всю ширину, остальные идут парами.
 
-Страница показывает **один кейс**: карточка → секция методологии → блок артефактов. Файлов внутри
-может быть сколько угодно, они лежат в `public/files/` и отдаются как статика: `/files/<имя файла>`.
-Данные — массив `projectCases` в `src/data/files.ts` (типы `ProjectCase` и `ProjectArtifact`),
-карточка — `src/components/CaseCard.astro`, методология — `src/components/Methodology.astro`,
-кнопки — `src/components/Artifacts.astro`. На главной после дашборда стоит компактный тизер
-методологии со ссылкой на `/projects/#methodology`; якорь навешан на `section#methodology`
-(`scroll-mt-24`, иначе заголовок уезжает под липкую шапку).
+## Кейсы и артефакты
 
-```ts
-{
-  slug: 'new-case',
-  title: 'Название кейса',
-  subtitle: 'Контекст одной строкой: для кого и на каких данных.',
-  badge: 'Аналитика данных',
-  summary: 'Одно-два предложения о задаче.',
-  metrics: '+12% к конверсии · 3 гипотезы подтверждены',
-  metricsAccent: '3 гипотезы подтверждены', // необязательно: этот фрагмент подсветится
-  conclusion: 'Главный вывод: что с этим делать бизнесу.',
-  tags: ['SQL', 'A/B-test'],
-  artifacts: [
-    {
-      label: 'Скачать ноутбук',
-      kind: 'download',
-      href: 'case.ipynb',
-      note: 'IPYNB · 120 КБ',
-    },
-    {
-      label: 'Посмотреть методологию и код',
-      kind: 'view',
-      href: 'case.html',
-      note: 'HTML · 711 КБ',
-      description: 'Полный код очистки данных, проверки гипотез и расчёта мощности',
-    },
-    { label: 'Открыть дашборд', kind: 'link', href: 'https://datalens.yandex/...' },
-  ],
-}
-```
+`/projects/` — каталог: флагманский кейс занимает всю ширину, остальные идут сеткой.
+`/projects/<slug>/` — страница кейса. Порядок блоков: карточка → методология → графики
+(если есть) → дашборд (если есть) → артефакты → связанные кейсы. Связанные кейсы ищутся по
+`related[].slug`; отсутствующий slug молча пропускается, чтобы сборка не падала.
+
+Файлы лежат в `public/files/` и отдаются как статика: `/files/<имя файла>`. Данные — массив
+`projectCases` (`ProjectCase`, `ProjectArtifact`, `ProjectArtifactGroup`) в `src/data/files.ts`;
+карточка — `CaseCard.astro`, методология — `Methodology.astro`, графики — `CaseCharts.astro`,
+кнопки — `Artifacts.astro`. Для `download`/`view` в `href` указывается только имя файла:
+префикс `/files/` и кодирование делает компонент.
+
+Артефакты сгруппированы: у каждой группы есть `title`, `description` и собственный массив
+`artifacts`. Внутри группы primary-кнопка только одна — первое скачивание (`download`),
+остальные кнопки secondary.
 
 | `kind` | Что рендерится |
 | :--- | :--- |
@@ -162,8 +178,8 @@
 
 Правила оформления карточки:
 
-- primary-кнопка только одна — первое скачивание (`download`), остальные кнопки secondary
-  (`border border-line bg-white … hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`);
+- primary-кнопка только одна в каждой группе — первое скачивание (`download`), остальные кнопки
+  secondary (`border border-line bg-white … hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700`);
 - `note` (формат и размер) выводится мелким текстом под кнопкой и необязателен;
 - на мобильных кнопки идут в столбик на всю ширину, от `sm:` — в ряд с переносом
   (`flex-col gap-3 sm:flex-row sm:flex-wrap`);
@@ -185,13 +201,19 @@
 
 ### HTML-версия ноутбука
 
-Ноутбук дополнительно отрендерен в статичный HTML — его можно открыть в браузере без Jupyter и без
-установки Python: `public/files/skylenta-ab-test-push-vs-banner.html` (≈711 КБ, графики встроены как
-`data:image/png`). Рендер подключён артефактом с `kind: 'view'` — кнопка «Посмотреть методологию и
-код» открывает файл в новой вкладке (`target="_blank"`, без `download`). Сам `.ipynb` (316 КБ) лежит
-рядом и скачивается кнопкой «Скачать ноутбук».
+У каждого публичного `.ipynb` есть статичный HTML-рендер — его можно открыть без Jupyter и Python:
 
-Перегенерировать после правок ноутбука:
+| Кейс | Ноутбук | HTML-версия |
+| :--- | :--- | :--- |
+| A/B-тест Push vs Баннер | `skylenta-ab-test-push-vs-banner.ipynb` | `skylenta-ab-test-push-vs-banner.html` |
+| Подготовка розничных данных | `retail-data-prep.ipynb` | `retail-data-prep.html` |
+| EDA розничных продаж | `retail-eda.ipynb` | `retail-eda.html` |
+
+HTML подключён артефактом `kind: 'view'`: открывается в новой вкладке (`target="_blank"`, без
+`download`). Сам `.ipynb` лежит рядом и скачивается кнопкой «Скачать ноутбук». Для розничных кейсов
+обе версии генерирует `scripts/prepare-artifacts.py`.
+
+Перегенерировать HTML для отдельного ноутбука:
 
 ```powershell
 python -m nbconvert --to html `
@@ -225,9 +247,35 @@ python -m nbconvert --to html `
   получить старую версию. Поэтому обновлённые артефакты переименовываются
   (`skylenta-ab-test-push-vs-banner.*`) — новый путь обходит кэш без `?v=2`.
 
+## Генерация розничных артефактов
+
+Оба розничных кейса собираются из исходных папок одним скриптом:
+
+```powershell
+python scripts/prepare-artifacts.py
+```
+
+Скрипт только читает исходные проекты и обновляет `public/files/`:
+
+- sanitized-ноутбуки и их HTML-рендеры (`retail-data-prep.*`, `retail-eda.*`);
+- HTML-отчёты без промптов и служебных путей;
+- CSV для сверки: исходный, очищенный и очищенный с разметкой;
+- таблицу меток комментариев, метрики качества, паспорт данных и проверку гипотез;
+- три PNG для галереи EDA в `src/assets/projects/retail-eda/`.
+
+Нужны Python-пакеты `nbconvert` и `markdown`; исходные папки можно переопределить:
+
+```powershell
+python scripts/prepare-artifacts.py --data-prep "<папка data-prep>" --eda "<папка eda>"
+```
+
+Скрипт печатает манифест с размерами всех `retail-*` файлов. После запуска проверьте, что
+`dist/files/` содержит те же имена, и пересоберите сайт: `npm run build`.
+
 ## Встроенный дашборд DataLens
 
-Секция `#dashboard` на главной показывает публичный дашборд внутри страницы. За встраивание отвечает
+Секция `#dashboard` на главной и на странице A/B-кейса показывает публичный дашборд внутри
+страницы. За встраивание отвечает
 `src/components/DashboardEmbed.astro`: он принимает `src`, `title`, `caption` и сам дописывает параметры.
 
 | Параметр | Что делает |
@@ -257,7 +305,10 @@ python -m nbconvert --to html `
 
 ## Оформление
 
-- Светлая тема зафиксирована: `color-scheme: light` в `global.css`.
+- Тема переключается контролом `ThemeToggle.astro`: светлая, тёмная или системная. Выбор хранится
+  в `localStorage` под ключом `theme`, начальное состояние применяется inline-скриптом в `<head>`
+  до отрисовки (без FOUC). Цвета обеих тем объявлены в `global.css` через `@theme` и
+  `:root[data-theme='dark']`.
 - Адаптивность mobile-first: `sm:` / `md:` / `lg:` (Hero: `lg:grid-cols-[1.15fr_0.85fr]`,
   карточки: `sm:grid-cols-2 lg:grid-cols-3`, подвал: `sm:grid-cols-2 lg:grid-cols-3`).
 - Доступность: семантические теги, `aria-current` в навигации, `aria-hidden` у декоративных

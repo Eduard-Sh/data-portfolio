@@ -1,0 +1,28 @@
+---
+import { parseInline } from '../lib/inline';
+
+/**
+ * Рендерит текст с минимальной inline-разметкой из `src/lib/inline.ts`.
+ * HTML из данных не вставляется: код и жирный шрифт собираются элементами.
+ */
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+const tokens = parseInline(text);
+---
+
+{
+	tokens.map((token) => (
+		<span class:list={[token.strong && 'font-semibold text-ink']}>
+			{token.code ? (
+				<code class="rounded bg-brand-50 px-1 py-0.5 font-mono text-[0.85em] text-brand-700">
+					{token.text}
+				</code>
+			) : (
+				token.text
+			)}
+		</span>
+	))
+}

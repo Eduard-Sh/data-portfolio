@@ -6,11 +6,14 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title: string;
 	description?: string;
+	/** OG-тип страницы: website для разделов, article для кейсов. */
+	type?: 'website' | 'article';
 }
 
 const {
 	title,
 	description = 'Портфолио аналитика данных: кейсы с метриками, стек и навыки — SQL, Python, Excel, DataLens, A/B-тесты.',
+	type = 'website',
 } = Astro.props;
 
 /** BASE_URL оканчивается на «/», поэтому склейка не даёт двойных слэшей. */
@@ -22,7 +25,9 @@ const faviconIco = `${base}favicon.ico`;
  * Канонический адрес страницы: `site` + текущий путь (base в `Astro.url.pathname` уже включён).
  * `Astro.site` не задан только в тестах — тогда откатываемся на origin текущего запроса.
  */
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const site = Astro.site ?? Astro.url.origin;
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImageURL = new URL(`${base}og-cover.png`, site);
 ---
 
 <!doctype html>
@@ -37,6 +42,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#f8fafc" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content="Эдуард Шарипов — аналитик данных" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL.href} />
+		<meta property="og:image" content={ogImageURL.href} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Эдуард Шарипов — аналитик данных" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL.href} />
+		<meta name="twitter:image:alt" content="Эдуард Шарипов — аналитик данных" />
 		<script is:inline>
 			/*
 			 * Тема применяется до первой отрисовки: без этого на секунду вспыхивает

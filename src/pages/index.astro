@@ -1,13 +1,15 @@
 ﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import CaseCard from '../components/CaseCard.astro';
 import DashboardEmbed from '../components/DashboardEmbed.astro';
 import { projectCases } from '../data/files';
 
-/** На главной показываем один реальный кейс; следующие добавятся сюда же. */
+/** На главной — флагманский A/B-кейс и два продолжения по розничной витрине. */
 const featuredCase = projectCases.find(
 	(projectCase) => projectCase.slug === 'ab-test-push-vs-banner',
 );
+const otherCases = projectCases.filter((projectCase) => projectCase.slug !== featuredCase?.slug);
 
 /** Все внутренние ссылки идут через BASE_URL — сайт живёт в подкаталоге /data-portfolio/. */
 const base = import.meta.env.BASE_URL;
@@ -15,70 +17,58 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout
 	title="Эдуард Шарипов — аналитик данных"
-	description="Портфолио аналитика данных: кейс A/B-теста с проверкой гипотез, дашбордом DataLens и финансовым калькулятором. SQL, Python, Excel, PostgreSQL."
+	description="Портфолио аналитика данных: A/B-тест, подготовка розничных данных и EDA — методология, ноутбуки, отчёты и дашборд DataLens. SQL, Python, Excel, PostgreSQL."
 >
 	<Hero />
 
 	<section id="projects" class="scroll-mt-24 border-b border-line">
 		<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
 			<header class="max-w-2xl">
-				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Проект</p>
+				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Проекты</p>
 				<h2 class="mt-3 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-					Кейс с измеримым результатом
+					Кейсы с измеримым результатом
 				</h2>
 				<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
 					Вопрос бизнеса, проверяемые цифры и все артефакты в одном месте: от сырых данных до
-					финансового сценария.
+					финансового сценария и выводов.
 				</p>
 			</header>
 
-			<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			<div class="mt-10 space-y-6">
 				{
 					featuredCase && (
-						<div class="w-full sm:col-span-2 md:col-span-3">
-							<article class="flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition duration-200 hover:border-brand-200 hover:shadow-card-hover sm:p-8">
-								<h3 class="text-balance text-xl font-bold tracking-tight text-ink sm:text-2xl">
-									{featuredCase.title}
-								</h3>
-								<p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-									{featuredCase.subtitle}
-								</p>
-								<p class="mt-3 border-l-2 border-brand-200 pl-3 text-xs leading-relaxed text-ink-muted">
-									{featuredCase.source}
-								</p>
-								<p class="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">
-									{featuredCase.summary}
-								</p>
-								<div class="mt-6 max-w-3xl rounded-xl bg-surface-muted px-4 py-3">
-									<p class="text-base font-bold tracking-tight text-ink">
-										{featuredCase.metrics}
-									</p>
-								</div>
-								<ul class="mt-5 flex flex-wrap gap-2" aria-label="Инструменты">
-									{
-										featuredCase.tags.map((tag) => (
-											<li class="rounded-full border border-line bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted">
-												{tag}
-											</li>
-										))
-									}
-								</ul>
-								<div class="mt-7">
-									<a
-										href={`${base}projects/`}
-										class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
-									>
-										Подробнее
-										<span aria-hidden="true">→</span>
-									</a>
-								</div>
-							</article>
-						</div>
+						<CaseCard
+							{...featuredCase}
+							headingLevel="h3"
+							detailHref={`${base}projects/${featuredCase.slug}/`}
+						/>
 					)
 				}
 			</div>
 
-			<p class="mt-6 text-center text-sm text-ink-muted">Следующие кейсы в работе</p>
+			{
+				otherCases.length > 0 && (
+					<div class="mt-6 grid gap-6 sm:grid-cols-2">
+						{otherCases.map((projectCase) => (
+							<CaseCard
+								{...projectCase}
+								headingLevel="h3"
+								detailHref={`${base}projects/${projectCase.slug}/`}
+							/>
+						))}
+					</div>
+				)
+			}
+
+			<div class="mt-8 flex justify-center">
+				<a
+					href={`${base}projects/`}
+					class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+				>
+					Все кейсы и файлы
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
 
 			<div
 				class="mt-12 flex flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8"
@@ -95,7 +85,7 @@ const base = import.meta.env.BASE_URL;
 					href={`${base}projects/`}
 					class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
 				>
-					Перейти к проекту
+					Все проекты
 					<span aria-hidden="true">→</span>
 				</a>
 			</div>
@@ -132,7 +122,7 @@ const base = import.meta.env.BASE_URL;
 					множественных сравнений и мощности.
 				</p>
 				<a
-					href={`${base}projects/#methodology`}
+					href={`${base}projects/ab-test-push-vs-banner/#methodology`}
 					class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
 				>
 					Полная методология — на странице проекта

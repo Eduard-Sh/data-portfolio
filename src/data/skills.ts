@@ -38,10 +38,10 @@ export const skillCards: SkillCard[] = [
 		group: 'Инструменты анализа данных',
 		title: 'Python для анализа',
 		body: [
-			'pandas (базовый и продвинутый уровни), NumPy, SciPy, statsmodels, Matplotlib, Seaborn, Jupyter Notebook. База — модули программы «Основы Python» (СКАЕНГ), продвинутая практика — дипломный кейс: очистка 37 989 заказов, проверка гипотез по 53 торговым точкам, автоматическая генерация отчёта. Плюс практика на Stepik с 23 января 2026: 1 854 решённые задачи, максимальная серия — 180 дней подряд.',
+			'pandas (базовый и продвинутый уровни), NumPy, SciPy, statsmodels, Matplotlib, Seaborn, Jupyter Notebook. База — модули программы «Основы Python» (СКАЕНГ). Практика — три кейса: очистка 37 989 заказов и проверка гипотез по 53 торговым точкам; подготовка розничной витрины на 20 500 строк с разметкой комментариев; EDA на 20 000 наблюдений с тремя гипотезами и проверками устойчивости. Плюс практика на Stepik с 23 января 2026: 1 854 решённые задачи, максимальная серия — 180 дней подряд.',
 		],
 		stack: ['pandas', 'NumPy', 'SciPy', 'statsmodels', 'Matplotlib', 'Seaborn', 'Jupyter Notebook'],
-		proofs: [{ kind: 'case' }, { kind: 'study', text: 'СКАЕНГ, Stepik' }],
+		proofs: [{ kind: 'case', href: 'projects/' }, { kind: 'study', text: 'СКАЕНГ, Stepik' }],
 	},
 	{
 		id: 'statistics',
@@ -79,7 +79,7 @@ export const skillCards: SkillCard[] = [
 			'Когортный анализ и дашборды в Google Sheets — модули программы.',
 		],
 		stack: ['DataLens', 'Excel', 'Google Sheets', 'юнит-экономика', 'когортный анализ'],
-		proofs: [{ kind: 'case', href: 'projects/' }],
+		proofs: [{ kind: 'case', href: 'projects/ab-test-push-vs-banner/' }],
 	},
 	{
 		id: 'requirements',
